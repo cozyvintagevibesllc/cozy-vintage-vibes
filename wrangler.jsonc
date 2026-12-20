@@ -1,7 +1,0 @@
-{
-  // Static site: Cloudflare serves everything in ./public. No build step, no Worker code.
-  // "name" must match the project name in the Cloudflare dashboard.
-  "name": "cozy-vintage-vibes",
-  "compatibility_date": "2026-06-01",
-  "assets": { "directory": "./public" }
-}
