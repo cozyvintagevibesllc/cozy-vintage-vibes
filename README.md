@@ -1,38 +1,33 @@
-# Cozy Vintage Vibes: storefront
+# COZY VINTAGE VIBES LLC — React storefront redesign
 
-cozyvintagevibes.com storefront built from the Etsy listings export (108 designs).
-Pick a print and it flies into the flower cart beside Child Muruga. Checkout stays on Etsy.
-Plain HTML, CSS and JS, no build step. Open `public/index.html`.
+A responsive Vite + React storefront inspired by the polished, boutique visual storytelling of the bakery website reference, but branded for COZY VINTAGE VIBES LLC. It uses the existing Etsy-export catalog in the repository's root `data.js` (112 listing records as of the current shop snapshot), preserving Etsy listing names, price, categories, descriptions and listing image URLs.
 
-## How it works
-- `public/data.js` holds all 108 listings (name, price, category, image, digital or physical).
-  It is generated from the CSV, never edited by hand.
-- `public/app.js` has the shop grid, search, collections, the cart and the fly-in animation.
-- `public/assets/muruga-cart.webp` is the artwork (transparent background). The print cards sit
-  *behind* the image, so the flowers and peacock feather overlap them. Up to 5 show in
-  the cart; the rest show as a "+N" chip. The cart drawer lists everything.
-- Each print links to your Etsy shop searched by its exact listing title.
+## Design and behavior
+- Warm cream, sage, rose and antique-gold palette; editorial serif headlines; responsive product cards and category chips.
+- Search and category filtering; progressive product reveal.
+- Child Murugan illustration in a jasmine/marigold floral cart as the flower-cart mascot.
+- Selecting a print adds/removes it from a persistent browser cart; cart shows selected items, images and subtotal.
+- Etsy remains the purchase and digital-download destination. The cart opens Etsy search pages for selected items; this is a curated selection/cart, not a single Etsy multi-item checkout.
 
-## Update the catalog
-1. In Etsy Shop Manager, export listings to CSV.
-2. Save it as `data/EtsyListings.csv`.
-3. Run `python3 tools/build_data.py data/EtsyListings.csv > public/data.js` and commit.
-Categories are set by keywords in `tools/build_data.py` (see `category()`).
+## Run locally
+1. Keep the existing repository `data.js` file in the project root. It contains the Etsy product catalog and should not be deleted.
+2. Install Node.js 20+.
+3. Run `npm install` then `npm run dev`.
+4. Run `npm run build` to create `dist/` for Cloudflare Pages.
 
-## Limits to know
-- Etsy has no multi-item cart link, so shoppers buy each listing on Etsy.
-  The cart is a wish list with a total and a "copy my list" button.
-- Images load from Etsy's image server. For the live site, save copies into
-  `public/assets/img/` and update `public/data.js` so they cannot break.
-- Direct listing links need listing IDs, which the CSV does not include.
-  Add an `id` per listing to link straight to etsy.com/listing/ID.
-- The old site's 3D home tour is not included in this version.
-
-## Deploy on Cloudflare (Workers)
-Only `public/` is published; `data/`, `tools/` and this README stay private.
-In the Cloudflare project, Settings, Builds:
-- Build command: leave empty
-- Deploy command: `npx wrangler deploy`
+## Cloudflare Pages build settings
 - Root directory: `/`
-The `name` in `wrangler.jsonc` must match the project name (`cozy-vintage-vibes`).
-end
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Production branch: `main`
+
+The build script copies the existing root `data.js` into Vite's public folder so the React app can use the same live-in-repository catalog without manually duplicating the 112 listing records.
+
+## Product purchase routing
+
+- Digital print listings are eligible for the site's Child Murugan flower cart.
+- Physical merchandise (including T-shirts, frames, vanity plates, mugs, and other physical products) shows **Buy on Etsy** and opens an Etsy search for that product.
+- The flower cart is a selection/cart preview for digital prints for now; checkout remains on Etsy.
+- Later, Stripe can be integrated to provide direct checkout and digital delivery on the website.
+
+Product routing is determined from the Etsy catalog's `digital` flag and listing text/category. Physical-item keywords take priority so merchandise is kept out of the flower cart.
