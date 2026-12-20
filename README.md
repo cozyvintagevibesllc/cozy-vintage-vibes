@@ -1,33 +1,25 @@
-# COZY VINTAGE VIBES LLC — React storefront redesign
+# Cozy Vintage Vibes — upgraded 3D boutique
 
-A responsive Vite + React storefront inspired by the polished, boutique visual storytelling of the bakery website reference, but branded for COZY VINTAGE VIBES LLC. It uses the existing Etsy-export catalog in the repository's root `data.js` (112 listing records as of the current shop snapshot), preserving Etsy listing names, price, categories, descriptions and listing image URLs.
+A React + Vite + Three.js storefront concept using the real Etsy listings in `src/catalog.json`.
 
-## Design and behavior
-- Warm cream, sage, rose and antique-gold palette; editorial serif headlines; responsive product cards and category chips.
-- Search and category filtering; progressive product reveal.
-- Child Murugan illustration in a jasmine/marigold floral cart as the flower-cart mascot.
-- Selecting a print adds/removes it from a persistent browser cart; cart shows selected items, images and subtotal.
-- Etsy remains the purchase and digital-download destination. The cart opens Etsy search pages for selected items; this is a curated selection/cart, not a single Etsy multi-item checkout.
+## Upgraded experience
+- Ten-sided sunlit seaside courtyard with golden-hour lighting, warm materials and sea horizon
+- Five distinct gallery wings / walk-in themed room spaces with room names, wall partitions, arches and room lighting
+- Real catalog artwork texture-loaded into framed 3D displays
+- Central circular rotating artwork rail; drag in gallery mode to rotate, and it slowly turns on its own
+- Walk mode with WASD / arrow keys; pointer drag adjusts view
+- Click an artwork to open its detail and Etsy purchase link
+- Catalog grid with category filter and search
 
 ## Run locally
-1. Keep the existing repository `data.js` file in the project root. It contains the Etsy product catalog and should not be deleted.
-2. Install Node.js 20+.
-3. Run `npm install` then `npm run dev`.
-4. Run `npm run build` to create `dist/` for Cloudflare Pages.
+```bash
+npm install
+npm run dev
+```
+Then open the local Vite URL. For a production build:
+```bash
+npm run build
+npm run preview
+```
 
-## Cloudflare Pages build settings
-- Root directory: `/`
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Production branch: `main`
-
-The build script copies the existing root `data.js` into Vite's public folder so the React app can use the same live-in-repository catalog without manually duplicating the 112 listing records.
-
-## Product purchase routing
-
-- Digital print listings are eligible for the site's Child Murugan flower cart.
-- Physical merchandise (including T-shirts, frames, vanity plates, mugs, and other physical products) shows **Buy on Etsy** and opens an Etsy search for that product.
-- The flower cart is a selection/cart preview for digital prints for now; checkout remains on Etsy.
-- Later, Stripe can be integrated to provide direct checkout and digital delivery on the website.
-
-Product routing is determined from the Etsy catalog's `digital` flag and listing text/category. Physical-item keywords take priority so merchandise is kept out of the flower cart.
+This is a source project, not a deployed live site. Etsy images are remote URLs and require internet access in the browser. The room layout and display rail are generated with Three.js primitives; this is an immersive shop concept, not a photogrammetric replica of a physical building.

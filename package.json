@@ -1,9 +1,18 @@
 {
-  "name": "cozy-vintage-vibes-storefront",
-  "private": true,
+  "name": "cozy-vintage-vibes-3d-boutique",
   "version": "1.0.0",
   "type": "module",
-  "scripts": { "dev": "vite", "build": "node scripts/copy-etsy-data.mjs && vite build", "preview": "vite preview" },
-  "dependencies": { "react": "^18.3.1", "react-dom": "^18.3.1" },
-  "devDependencies": { "vite": "^6.1.0" }
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "vite": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "three": "latest"
+  },
+  "devDependencies": {}
 }
