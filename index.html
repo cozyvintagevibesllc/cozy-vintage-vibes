@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cozy Vintage Vibes | Art for the spaces that feel like home</title>
+<meta name="description" content="Devotional art, nursery prints, home décor and gifts from Cozy Vintage Vibes. Choose a print and it joins the flower cart.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌼%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#top">Cozy <i>Vintage</i> Vibes</a>
+  <nav aria-label="Main">
+    <a href="#shop">Shop</a>
+    <a href="#story">Our story</a>
+    <a href="https://www.etsy.com/shop/COZYVINTAGEVIBES" target="_blank" rel="noopener">Etsy shop</a>
+  </nav>
+  <button class="chip" id="openCart" aria-haspopup="dialog">Cart <b id="chipCount">0</b></button>
+</header>
+
+<main id="top">
+  <section class="hero" id="shop">
+    <div class="stagewrap">
+      <figure class="stage" id="stage">
+        <div class="arch" aria-hidden="true"></div>
+        <div class="fan" id="fan" aria-hidden="true"></div>
+        <img class="muruga" src="assets/muruga-cart.webp" width="860" height="1290" alt="Child Muruga in a gold crown holding a vel, beside a cart filled with jasmine and marigold garlands">
+        <button class="pile" id="pile" hidden></button>
+      </figure>
+      <button class="summary" id="summary">
+        <span id="sumText">Your cart is empty</span>
+        <span class="go">View cart</span>
+      </button>
+    </div>
+
+    <div class="shopcol">
+      <div class="intro">
+        <h1>Art that makes a house feel yours.</h1>
+        <p>Thoughtful prints, soulful details and timeless pieces for the places where life happens. Choose a print and it joins the flower cart.</p>
+      </div>
+      <div class="tools">
+        <div class="tabs" id="tabs" role="group" aria-label="Collections"></div>
+        <label class="search"><span class="sr">Search prints</span><input id="q" type="search" placeholder="Search 108 designs" autocomplete="off"></label>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="grid" id="grid"></div>
+      <button class="more" id="more" hidden>Show more</button>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <h2>Inspired by heritage. Made for your now.</h2>
+    <p>Cozy Vintage Vibes brings together soulful Indian inspiration, nostalgic charm and modern everyday living. Our artwork is designed to help your space feel personal, warm and beautifully yours.</p>
+    <a class="btn" href="https://www.etsy.com/shop/COZYVINTAGEVIBES" target="_blank" rel="noopener">Meet us on Etsy</a>
+  </section>
+</main>
+
+<footer>
+  <span>© Cozy Vintage Vibes LLC</span>
+  <a href="https://www.etsy.com/shop/COZYVINTAGEVIBES" target="_blank" rel="noopener">Shop on Etsy</a>
+</footer>
+
+<dialog id="drawer" aria-labelledby="dTitle">
+  <div class="dhead"><h2 id="dTitle">Your cart</h2><button class="close" id="closeCart" aria-label="Close cart">Close</button></div>
+  <ul id="lines"></ul>
+  <div class="dfoot">
+    <div class="total"><span>Total</span><b id="total">$0.00</b></div>
+    <p class="note">You check out on Etsy, one listing at a time. Digital downloads arrive right after you pay. Shipping for shirts, mugs and plates is added on Etsy.</p>
+    <button class="cta" id="copy" disabled>Copy my list with Etsy links</button>
+    <a class="cta ghost" href="https://www.etsy.com/shop/COZYVINTAGEVIBES" target="_blank" rel="noopener">Open the Etsy shop</a>
+    <button class="clear" id="clear">Empty cart</button>
+    <p class="status" id="status" role="status"></p>
+  </div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
