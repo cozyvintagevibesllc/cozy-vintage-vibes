@@ -35,3 +35,4 @@ In the Cloudflare project, Settings, Builds:
 - Deploy command: `npx wrangler deploy`
 - Root directory: `/`
 The `name` in `wrangler.jsonc` must match the project name (`cozy-vintage-vibes`).
+end
