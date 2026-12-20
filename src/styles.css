@@ -4,3 +4,19 @@
 .product-bottom .buy-etsy:hover{background:#f1e5d5}
 .etsy-round{background:#b88b68!important}
 .product-image:has(.etsy-round){cursor:pointer}
+
+/* Cinematic, gentle scroll reveals and ambient movement */
+.scroll-reveal{opacity:0;transform:translateY(28px) scale(.99);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
+.scroll-reveal.is-visible{opacity:1;transform:translateY(0) scale(1)}
+.hero-frame{animation:frameFloat 7s ease-in-out infinite;transform-origin:center}
+.hero-sticker{animation:stickerFloat 5s ease-in-out infinite}
+.hero-flower{animation:flowerDrift 6s ease-in-out infinite alternate}
+.flower-two{animation-delay:1.3s}
+.product-image img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s}
+.product-card:hover .product-image img{transform:scale(1.07);filter:saturate(1.08)}
+.primary,.cart-button,.category-list button,.product-bottom button,.product-bottom .buy-etsy{transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
+.primary:hover,.cart-button:hover{box-shadow:0 9px 24px #315b4528}
+@keyframes frameFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes stickerFloat{0%,100%{translate:0 0;rotate:9deg}50%{translate:0 -9px;rotate:13deg}}
+@keyframes flowerDrift{from{translate:0 0;rotate:-8deg}to{translate:7px -10px;rotate:10deg}}
+@media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none;transition:none}.hero-frame,.hero-sticker,.hero-flower{animation:none}}
