@@ -11,7 +11,7 @@ function Frame({position,rotation=[0,0,0],tone=0}:{position:[number,number,numbe
  return <group position={position} rotation={rotation}>
   <mesh><boxGeometry args={[1.45,2.05,.13]}/><meshStandardMaterial color="#8b6744" roughness={.38}/></mesh>
   <mesh position={[0,0,.075]}><boxGeometry args={[1.27,1.87,.035]}/><ArtTexture tone={tone}/></mesh>
-  <mesh position={[0,0,.105]}><boxGeometry args={[1.34,1.94,.025]}/><meshStandardMaterial color="#d7c5a5" metalness={.2} roughness:.35/></mesh>
+  <mesh position={[0,0,.105]}><boxGeometry args={[1.34,1.94,.025]}/><meshStandardMaterial color="#d7c5a5" metalness={.2} roughness={.35}/></mesh>
  </group>
 }
 function Gallery({progress}:{progress:number}){
