@@ -4,7 +4,8 @@ import {Environment,useTexture} from "@react-three/drei";
 import {useRef} from "react";
 import * as THREE from "three";
 import type {StoreProduct} from "../lib/products";
-function Frame({position,rotation=[0,0,0],product,onSelect}:{position:[number,number,number],rotation?:[number,number,number],product:StoreProduct,onSelect:(product:StoreProduct)=>void}){\n const image=product.image||"";const title=product.title;
+function Frame({position,rotation=[0,0,0],product,onSelect}:{position:[number,number,number],rotation?:[number,number,number],product:StoreProduct,onSelect:(product:StoreProduct)=>void}){
+ const image=product.image||"";const title=product.title;
  const texture=useTexture(image);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;
  return <group position={position} rotation={rotation}>
   <mesh position={[0,0,-.025]}><boxGeometry args={[1.55,2.15,.12]}/><meshStandardMaterial color="#795735" roughness={.55}/></mesh>
@@ -33,11 +34,11 @@ function Gallery({progress,products,onSelect}:{progress:number,products:StorePro
   <mesh position={[-4.4,1.6,-22]}><boxGeometry args={[.2,3.2,54]}/><meshStandardMaterial color="#e9dece" roughness={.9}/></mesh>
   <mesh position={[4.4,1.6,-22]}><boxGeometry args={[.2,3.2,54]}/><meshStandardMaterial color="#e9dece" roughness={.9}/></mesh>
   {Array.from({length:5},(_,i)=>{const list=itemsFor(rooms[i]);const a=list[(i*4)%list.length],b=list[(i*4+1)%list.length],c=list[(i*4+2)%list.length],d=list[(i*4+3)%list.length];return <group key={i} position={[0,0,-i*10-3]}>
-   {a?.image&&<Frame position={[-4.28,2.05,-1]} rotation={[0,-Math.PI/2,0]} product={a} onSelect={onSelect}/>}
-   {b?.image&&<Frame position={[-4.28,2.05,-4]} rotation={[0,-Math.PI/2,0]} product={b} onSelect={onSelect}/>}
-   {c?.image&&<Frame position={[4.28,2.05,-6]} rotation={[0,Math.PI/2,0]} product={c} onSelect={onSelect}/>}
-   {d?.image&&<Frame position={[4.28,2.05,-9]} rotation={[0,Math.PI/2,0]} product={d} onSelect={onSelect}/>}
-   <mesh position={[0,1.2,-9.8]}><boxGeometry args={[2.4,.8,.7]}/><meshStandardMaterial color="#9a7857" roughness={.7}/></mesh>
+   {a?.image&&<Frame position={[-2.05,2.05,-9.65]} product={a} onSelect={onSelect}/>}
+   {b?.image&&<Frame position={[0,2.05,-9.65]} product={b} onSelect={onSelect}/>}
+   {c?.image&&<Frame position={[2.05,2.05,-9.65]} product={c} onSelect={onSelect}/>}
+   {d?.image&&<Frame position={[0,2.05,-7.1]} product={d} onSelect={onSelect}/>}
+   <mesh position={[0,1.2,-5.8]}><boxGeometry args={[2.4,.8,.7]}/><meshStandardMaterial color="#9a7857" roughness={.7}/></mesh>
   </group>})}
   <ambientLight intensity={1.4}/><directionalLight position={[2,6,5]} intensity={2}/><pointLight position={[0,2,-12]} intensity={1.1} color="#ffe0a8"/><pointLight position={[0,2,-30]} intensity={1.1} color="#ffe0a8"/>
  </group>
