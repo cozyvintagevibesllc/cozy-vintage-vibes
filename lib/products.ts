@@ -2,7 +2,7 @@ import { supabase } from "./supabase";
 
 export type StoreProduct = {
   id: string;
-  title: string;
+  title: string;\n  description?: string | null;
   price: number;
   currency: string;
   category: string;
