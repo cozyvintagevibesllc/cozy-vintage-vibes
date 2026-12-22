@@ -4,6 +4,8 @@ import dynamic from "next/dynamic";
 import Lenis from "lenis";
 import gsap from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
+import {supabase} from "../lib/supabase";
+import type {StoreProduct} from "../lib/products";
 const RoomCanvas=dynamic(()=>import("./RoomCanvas"),{ssr:false});
 gsap.registerPlugin(ScrollTrigger);
 const rooms=[
@@ -14,15 +16,17 @@ const rooms=[
  {id:"curated",name:"Curated Finds",eyebrow:"Collected with care",title:"Find the piece\nthat feels like you.",copy:"A curated collection of printable art to make your walls feel personal, layered and loved.",cta:"Browse the collection"}
 ];
 export default function ImmersiveGallery(){
- const [progress,setProgress]=useState(0); const root=useRef<HTMLDivElement>(null);
+ const [progress,setProgress]=useState(0);const [products,setProducts]=useState<StoreProduct[]>([]);const root=useRef<HTMLDivElement>(null);
  useEffect(()=>{
+  let alive=true;
+  if(supabase){supabase.from("products").select("id,title,price,currency,category,image,images,etsy_url,active,sort_order").eq("active",true).order("sort_order",{ascending:true}).then(({data,error})=>{if(alive&&data&&!error)setProducts(data as StoreProduct[]);if(error)console.error("Product gallery fetch:",error.message);});}
   const lenis=new Lenis({duration:1.15,smoothWheel:true});
-  let raf=(time:number)=>{lenis.raf(time);}; gsap.ticker.add(raf); gsap.ticker.lagSmoothing(0);
-  const trigger=ScrollTrigger.create({trigger:root.current,start:"top top",end:"bottom bottom",scrub:1,onUpdate:s=>setProgress(s.progress)});
-  return()=>{trigger.kill();gsap.ticker.remove(raf);lenis.destroy();ScrollTrigger.refresh()};
+  const raf=(time:number)=>lenis.raf(time);gsap.ticker.add(raf);gsap.ticker.lagSmoothing(0);
+  const trigger=ScrollTrigger.create({trigger:root.current,start:"top top",end:"bottom bottom",scrub:.35,onUpdate:s=>setProgress(s.progress)});
+  return()=>{alive=false;trigger.kill();gsap.ticker.remove(raf);lenis.destroy();ScrollTrigger.refresh()};
  },[]);
  return <main ref={root} className="experience">
-  <div className="scene"><RoomCanvas progress={progress}/><div className="scene-vignette"/></div>
+  <div className="scene"><RoomCanvas progress={progress} products={products}/><div className="scene-vignette"/></div>
   <header className="topbar"><a className="brand" href="#">COZY <span>VINTAGE</span> VIBES<small>LLC · ART FOR A SOFTER HOME</small></a><nav><a href="#collections">Collections</a><a href="#story">Our story</a></nav><a className="shoplink" href="#collections">Shop the art ↗</a></header>
   <section className="hero panel"><p className="eyebrow">A more meaningful kind of home</p><h1>Art for a<br/><i>softer home.</i></h1><p className="intro">Step inside our world of thoughtfully made printable art.<br/>Scroll to wander through the galleries.</p><div className="scrollhint"><span/>SCROLL TO EXPLORE</div><div className="hero-mark">01 / 05</div></section>
   {rooms.map((r,i)=><section className={`panel room-panel room-${i}`} id={i===0?"collections":undefined} key={r.id}><div className="panel-copy"><p className="eyebrow">{r.eyebrow}</p><h2>{r.title.split("\n").map((x,j)=><span key={j}>{x}<br/></span>)}</h2><p>{r.copy}</p><a className="outline-btn" href={`#shop-${r.id}`}>{r.cta} <b>↗</b></a><div className="room-count">0{i+1} <span>/</span> 05 &nbsp;·&nbsp; {r.name}</div></div><div className="wall-label">{r.name}<span>COZY VINTAGE VIBES COLLECTION</span></div></section>)}
