@@ -4,7 +4,6 @@ export type StoreProduct = {
   id: string;
   title: string;
   description?: string | null;
-  description?: string | null;
   price: number;
   currency: string;
   category: string;
@@ -19,7 +18,7 @@ export async function getActiveProducts(): Promise<StoreProduct[]> {
   if (!supabase) return [];
   const { data, error } = await supabase
     .from("products")
-    .select("id,title,price,currency,category,image,images,etsy_url,active,sort_order")
+    .select("id,title,description,price,currency,category,image,images,etsy_url,active,sort_order")
     .eq("active", true)
     .order("sort_order", { ascending: true });
   if (error) {
