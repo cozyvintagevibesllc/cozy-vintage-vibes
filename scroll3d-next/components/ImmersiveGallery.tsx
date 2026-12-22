@@ -1,0 +1,31 @@
+"use client";
+import {useEffect,useRef,useState} from "react";
+import dynamic from "next/dynamic";
+import Lenis from "lenis";
+import gsap from "gsap";
+import {ScrollTrigger} from "gsap/ScrollTrigger";
+const RoomCanvas=dynamic(()=>import("./RoomCanvas"),{ssr:false});
+gsap.registerPlugin(ScrollTrigger);
+const rooms=[
+ {id:"devotional",name:"Devotional Gallery",eyebrow:"A little space for the sacred",title:"Art that brings you\nback to stillness.",copy:"Thoughtful devotional prints for prayer corners, peaceful homes and meaningful everyday rituals.",cta:"Explore devotional art"},
+ {id:"dreamers",name:"Little Dreamers",eyebrow:"Made for their wonder",title:"Small rooms.\nBig imaginations.",copy:"Gentle nursery art, storybook colors and keepsakes for the spaces where little ones grow.",cta:"Explore nursery prints"},
+ {id:"faith",name:"Faith & Grace",eyebrow:"Words to live by",title:"A daily reminder\nof what matters.",copy:"Faith-inspired artwork designed to bring warmth, hope and quiet encouragement into your home.",cta:"Explore faith art"},
+ {id:"warmhome",name:"Warm Home Studio",eyebrow:"Make yourself at home",title:"The finishing touch\nfor your favorite room.",copy:"Vintage-inspired prints, cozy kitchens and considered details for lived-in spaces.",cta:"Explore home decor"},
+ {id:"curated",name:"Curated Finds",eyebrow:"Collected with care",title:"Find the piece\nthat feels like you.",copy:"A curated collection of printable art to make your walls feel personal, layered and loved.",cta:"Browse the collection"}
+];
+export default function ImmersiveGallery(){
+ const [progress,setProgress]=useState(0); const root=useRef<HTMLDivElement>(null);
+ useEffect(()=>{
+  const lenis=new Lenis({duration:1.15,smoothWheel:true});
+  let raf=(time:number)=>{lenis.raf(time);}; gsap.ticker.add(raf); gsap.ticker.lagSmoothing(0);
+  const trigger=ScrollTrigger.create({trigger:root.current,start:"top top",end:"bottom bottom",scrub:1,onUpdate:s=>setProgress(s.progress)});
+  return()=>{trigger.kill();gsap.ticker.remove(raf);lenis.destroy();ScrollTrigger.refresh()};
+ },[]);
+ return <main ref={root} className="experience">
+  <div className="scene"><RoomCanvas progress={progress}/><div className="scene-vignette"/></div>
+  <header className="topbar"><a className="brand" href="#">COZY <span>VINTAGE</span> VIBES<small>LLC · ART FOR A SOFTER HOME</small></a><nav><a href="#collections">Collections</a><a href="#story">Our story</a></nav><a className="shoplink" href="#collections">Shop the art ↗</a></header>
+  <section className="hero panel"><p className="eyebrow">A more meaningful kind of home</p><h1>Art for a<br/><i>softer home.</i></h1><p className="intro">Step inside our world of thoughtfully made printable art.<br/>Scroll to wander through the galleries.</p><div className="scrollhint"><span/>SCROLL TO EXPLORE</div><div className="hero-mark">01 / 05</div></section>
+  {rooms.map((r,i)=><section className={`panel room-panel room-${i}`} id={i===0?"collections":undefined} key={r.id}><div className="panel-copy"><p className="eyebrow">{r.eyebrow}</p><h2>{r.title.split("\n").map((x,j)=><span key={j}>{x}<br/></span>)}</h2><p>{r.copy}</p><a className="outline-btn" href={`#shop-${r.id}`}>{r.cta} <b>↗</b></a><div className="room-count">0{i+1} <span>/</span> 05 &nbsp;·&nbsp; {r.name}</div></div><div className="wall-label">{r.name}<span>COZY VINTAGE VIBES COLLECTION</span></div></section>)}
+  <section className="end-panel" id="story"><p className="eyebrow">Bring the gallery home</p><h2>Find your favorite.<br/><i>Make it yours.</i></h2><p>Beautiful art. Instant downloads. A home that tells your story.</p><a className="gold-btn" href="https://www.etsy.com/shop/COZYVINTAGEVIBES">Shop on Etsy ↗</a><footer>© 2026 COZY VINTAGE VIBES LLC <span>Thoughtful art for meaningful spaces.</span></footer></section>
+ </main>
+}
