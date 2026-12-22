@@ -1,8 +1,0 @@
-{
-  "name":"cozy-vintage-vibes-scroll3d",
-  "version":"1.0.0",
-  "private":true,
-  "scripts":{"dev":"next dev","build":"next build","start":"next start","lint":"next lint"},
-  "dependencies":{"@gsap/react":"^2.1.2","@react-three/drei":"^9.122.0","@react-three/fiber":"^8.17.10","gsap":"^3.13.0","lenis":"^1.1.20","next":"^14.2.25","react":"^18.3.1","react-dom":"^18.3.1","three":"^0.172.0"},
-  "devDependencies":{"@types/node":"^22.10.5","@types/react":"^18.3.18","@types/three":"^0.172.0","typescript":"^5.7.3"}
-}

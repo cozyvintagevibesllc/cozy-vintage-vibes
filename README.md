@@ -1,27 +1,25 @@
-# Cozy Vintage Vibes — boutique storefront
+# Cozy Vintage Vibes — Scroll 3D Storefront
 
-Responsive React + Vite storefront for Cozy Vintage Vibes digital art.
+The active website is the immersive Next.js / React Three Fiber gallery at the repository root. It uses Three.js, GSAP ScrollTrigger, and Lenis for scroll-driven movement through five gallery spaces.
 
-- Editorial hero and featured artwork
-- Category browsing, collection filters, and product search
-- Responsive Etsy catalog product grid
-- Product quick-view modal with Etsy purchase links
-- Brand story and digital-download information
-- Supabase-ready live product catalog with local JSON fallback
+## Supabase product database
 
-## Supabase setup
+1. Create/open your Supabase project.
+2. Run `supabase/schema.sql` in Supabase SQL Editor.
+3. Run `supabase/seed-products.sql` to load the supplied catalog.
+4. Copy `.env.example` to `.env.local` and add your Supabase Project URL and publishable/anon key.
+5. Set the same `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` variables in Cloudflare's deployment environment, then redeploy.
 
-1. Create a Supabase project at https://supabase.com.
-2. In the Supabase SQL Editor, run `supabase/schema.sql`.
-3. Copy `.env.example` to `.env.local` and fill in your project's URL and publishable/anon key from Project Settings → API.
-4. Install dependencies and run `npm run dev`.
-5. Import the current Etsy product catalog from `src/catalog.json` into `public.products` (map `etsyUrl` to `etsy_url`, and add `active=true`, `sort_order` values). The app reads active rows from Supabase when configured; if the connection is not configured or the query fails/returns no rows, it continues using the bundled JSON catalog.
-6. Add the same `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` variables in Cloudflare Pages → Settings → Environment variables, then redeploy.
+The browser connection uses only the public anon/publishable key. Row Level Security permits public reads of active products; never put a service-role key in frontend code.
 
-Only the public anon/publishable key belongs in the browser. Never expose a Supabase service-role key in frontend code. The provided RLS policy allows public reads of active product records only; administrative changes should be made through Supabase Dashboard or a protected server-side function.
+## Run locally
 
-## Local development
+`npm install`
 
-Run `npm install`, then `npm run dev`. Build production assets with `npm run build`; Vite outputs to `dist/`. Cloudflare Pages build command: `npm run build`; output directory: `dist`.
+`npm run dev`
 
-Catalog fallback data is in `src/catalog.json`; Etsy images and purchase destinations are external URLs.
+`npm run build`
+
+## Cloudflare
+
+Deploy this Next.js app using Cloudflare's supported Next.js Workers setup. The project root is the repository root; do not set `scroll3d-next` as the build root anymore.
