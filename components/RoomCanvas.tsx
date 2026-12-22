@@ -5,7 +5,7 @@ import {useRef} from "react";
 import * as THREE from "three";
 import type {StoreProduct} from "../lib/products";
 function Frame({position,rotation=[0,0,0],product,onSelect}:{position:[number,number,number],rotation?:[number,number,number],product:StoreProduct,onSelect:(product:StoreProduct)=>void}){
- const image=product.image||"";const title=product.title;
+ const image=product.image||product.images?.[0]||"";const title=product.title;
  const texture=useTexture(image);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;
  return <group position={position} rotation={rotation}>
   <mesh position={[0,0,-.025]}><boxGeometry args={[1.55,2.15,.12]}/><meshStandardMaterial color="#795735" roughness={.55}/></mesh>
@@ -23,8 +23,8 @@ function Gallery({progress,products,onSelect}:{progress:number,products:StorePro
   // Keep camera exactly synchronized with scroll progress; avoid delayed lerp jitter.
   cam.position.set(x,1.65,z);cam.lookAt(x*.4,1.65,z-7);last.current=p;
  });
- const byCategory=(name:string)=>products.filter(p=>p.category===name&&p.image);
- const fallback=products.filter(p=>p.image);
+ const byCategory=(name:string)=>products.filter(p=>p.category===name&&(p.image||p.images?.[0]));
+ const fallback=products.filter(p=>p.image||p.images?.[0]);
  const rooms=["Devotional Gallery","Nursery","Faith & Grace","Warm Home Studio","Curated Finds"];
  const itemsFor=(name:string)=>byCategory(name).length?byCategory(name):fallback;
  return <group>
