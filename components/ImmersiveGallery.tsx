@@ -21,9 +21,15 @@ export default function ImmersiveGallery(){
   let alive=true;
   if(supabase){supabase.from("products").select("id,title,price,currency,category,image,images,etsy_url,active,sort_order").eq("active",true).order("sort_order",{ascending:true}).then(({data,error})=>{if(alive&&data&&!error)setProducts(data as StoreProduct[]);if(error)console.error("Product gallery fetch:",error.message);});}
   const lenis=new Lenis({duration:1.15,smoothWheel:true});
-  const raf=(time:number)=>lenis.raf(time);gsap.ticker.add(raf);gsap.ticker.lagSmoothing(0);
-  const trigger=ScrollTrigger.create({trigger:root.current,start:"top top",end:"bottom bottom",scrub:.35,onUpdate:s=>setProgress(s.progress)});
-  return()=>{alive=false;trigger.kill();gsap.ticker.remove(raf);lenis.destroy();ScrollTrigger.refresh()};
+  // Lenis expects milliseconds; GSAP ticker supplies seconds. Convert units and
+  // notify ScrollTrigger on Lenis scrolls so the pinned 3D scene tracks reliably.
+  const onScroll=()=>ScrollTrigger.update();
+  lenis.on("scroll",onScroll);
+  const raf=(time:number)=>lenis.raf(time*1000);
+  gsap.ticker.add(raf);gsap.ticker.lagSmoothing(0);
+  const trigger=ScrollTrigger.create({trigger:root.current,start:"top top",end:"bottom bottom",scrub:.2,onUpdate:s=>setProgress(s.progress)});
+  ScrollTrigger.refresh();
+  return()=>{alive=false;trigger.kill();lenis.off("scroll",onScroll);gsap.ticker.remove(raf);lenis.destroy();ScrollTrigger.refresh()};
  },[]);
  return <main ref={root} className="experience">
   <div className="scene"><RoomCanvas progress={progress} products={products}/><div className="scene-vignette"/></div>
