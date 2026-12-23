@@ -1,6 +1,6 @@
 "use client";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment } from "@react-three/drei";
+import { Environment, useTexture } from "@react-three/drei";
 import { useRef } from "react";
 import * as THREE from "three";
 import type { StoreProduct } from "../lib/products";
@@ -28,8 +28,7 @@ function Artwork({image}:{image:string}){
  return <ArtworkTexture image={image}/>
 }
 function ArtworkTexture({image}:{image:string}){
- const tex=THREE.TextureLoader?new THREE.TextureLoader().load(image):null;
- if(tex){tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;}
+ const tex=useTexture(image);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
  return <mesh position={[0,0,.001]}><planeGeometry args={[1.34,1.92]}/><meshBasicMaterial map={tex} toneMapped={false}/></mesh>
 }
 function Gallery({progress,products,onSelect}:{progress:number,products:StoreProduct[],onSelect:(product:StoreProduct)=>void}){
