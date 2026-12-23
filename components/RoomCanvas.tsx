@@ -11,22 +11,17 @@ function Frame({position,product,onSelect}:{position:[number,number,number],prod
  const image=productImage(product);
  return <group position={position}>
   <mesh position={[0,0,-.08]}><boxGeometry args={[1.6,2.18,.16]}/><meshStandardMaterial color="#795735" roughness={.55}/></mesh>
-  {image ? <mesh position={[0,0,.012]} onClick={(e)=>{e.stopPropagation();onSelect(product)}} onPointerOver={()=>{document.body.style.cursor="pointer"}} onPointerOut={()=>{document.body.style.cursor="auto"}}>
-    <planeGeometry args={[1.38,1.96]}/><meshBasicMaterial color="#ffffff" toneMapped={false}/>
+  {image ? <group>
+    <mesh position={[0,0,.012]} onClick={(e)=>{e.stopPropagation();onSelect(product)}} onPointerOver={()=>{document.body.style.cursor="pointer"}} onPointerOut={()=>{document.body.style.cursor="auto"}}><planeGeometry args={[1.38,1.96]}/><meshBasicMaterial transparent opacity={0} depthWrite={false}/></mesh>
     <Artwork image={image}/>
-  </mesh> : <mesh position={[0,0,.012]}><planeGeometry args={[1.38,1.96]}/><meshBasicMaterial color="#d7c5a5"/></mesh>}
+  </group> : <mesh position={[0,0,.012]}><planeGeometry args={[1.38,1.96]}/><meshBasicMaterial color="#d7c5a5"/></mesh>}
   <mesh position={[0,1.04,.04]}><boxGeometry args={[1.6,.1,.1]}/><meshStandardMaterial color="#d7c5a5"/></mesh>
   <mesh position={[0,-1.04,.04]}><boxGeometry args={[1.6,.1,.1]}/><meshStandardMaterial color="#d7c5a5"/></mesh>
   <mesh position={[-.75,0,.04]}><boxGeometry args={[.1,2,.1]}/><meshStandardMaterial color="#d7c5a5"/></mesh>
   <mesh position={[.75,0,.04]}><boxGeometry args={[.1,2,.1]}/><meshStandardMaterial color="#d7c5a5"/></mesh>
  </group>
 }
-function Artwork({image}:{image:string}){
- const texture=useRef<THREE.Texture|null>(null);
- const material=useRef<THREE.MeshBasicMaterial>(null);
- // A dedicated child mesh avoids trying to put a component inside mesh's geometry/material slots.
- return <ArtworkTexture image={image}/>
-}
+function Artwork({image}:{image:string}){ return <ArtworkTexture image={image}/> }
 function ArtworkTexture({image}:{image:string}){
  const tex=useTexture(image);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
  return <mesh position={[0,0,.001]}><planeGeometry args={[1.34,1.92]}/><meshBasicMaterial map={tex} toneMapped={false}/></mesh>
