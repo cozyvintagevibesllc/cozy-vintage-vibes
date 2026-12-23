@@ -19,7 +19,9 @@ export default function ImmersiveGallery(){
  const [progress,setProgress]=useState(0);const [products,setProducts]=useState<StoreProduct[]>([]);const [selected,setSelected]=useState<StoreProduct|null>(null);const [cart,setCart]=useState<{product:StoreProduct,qty:number}[]>([]);const [cartOpen,setCartOpen]=useState(false);const [search,setSearch]=useState("");const root=useRef<HTMLDivElement>(null);
  const addToCart=(product:StoreProduct)=>setCart(old=>{const found=old.find(x=>x.product.id===product.id);return found?old.map(x=>x.product.id===product.id?{...x,qty:x.qty+1}:x):[...old,{product,qty:1}]});
  const changeQty=(id:string,qty:number)=>setCart(old=>qty<1?old.filter(x=>x.product.id!==id):old.map(x=>x.product.id===id?{...x,qty}:x));
- const cartCount=cart.reduce((n,x)=>n+x.qty,0);const cartTotal=cart.reduce((n,x)=>n+x.product.price*x.qty,0);\n const productImage=(p:StoreProduct)=>p.image||(Array.isArray(p.images)?p.images[0]:"")||"";\n const goToCollection=(category:string)=>{setSearch(category);document.getElementById("shop")?.scrollIntoView({behavior:"smooth"});};
+ const cartCount=cart.reduce((n,x)=>n+x.qty,0);const cartTotal=cart.reduce((n,x)=>n+x.product.price*x.qty,0);
+ const productImage=(p:StoreProduct)=>p.image||(Array.isArray(p.images)?p.images[0]:"")||"";
+ const goToCollection=(category:string)=>{setSearch(category);document.getElementById("shop")?.scrollIntoView({behavior:"smooth"});};
  useEffect(()=>{
   let alive=true;
   if(supabase){supabase.from("products").select("id,title,description,price,currency,category,image,images,etsy_url,active,sort_order").eq("active",true).order("sort_order",{ascending:true}).then(({data,error})=>{if(alive&&data&&!error)setProducts(data as StoreProduct[]);if(error)console.error("Product gallery fetch:",error.message);});}
