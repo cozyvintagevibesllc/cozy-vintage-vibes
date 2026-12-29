@@ -1,18 +1,17 @@
-# Cozy Vintage Vibes — Scroll 3D Storefront
+# Cozy Vintage Vibes LLC — Supabase-powered storefront
 
-The active website is the immersive Next.js / React Three Fiber gallery at the repository root. It uses Three.js, GSAP ScrollTrigger, and Lenis for scroll-driven movement through five gallery spaces.
+The main Next.js app at the repository root loads the live product catalog from the existing Supabase project. Products, descriptions, pricing, categories, tags, and image galleries are managed in `public.products`; the site does not hardcode a product list.
 
-## Supabase product database
+## Supabase connection
 
-1. Create/open your Supabase project.
-2. Run `supabase/schema.sql` in Supabase SQL Editor.
-3. Run `supabase/seed-products.sql` to load the supplied catalog.
-4. Copy `.env.example` to `.env.local` and add your Supabase Project URL and publishable/anon key.
-5. Set the same `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` variables in Cloudflare's deployment environment, then redeploy.
+- Project URL: `https://ljdkfcgfvzraasyxibws.supabase.co`
+- Table: `public.products`
+- Public client configuration: `.env.example`
+- Required environment variables: `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 
-The browser connection uses only the public anon/publishable key. Row Level Security permits public reads of active products; never put a service-role key in frontend code.
+Copy `.env.example` to `.env.local` for local development. Add both variables to the production deployment environment (Cloudflare Pages/Workers or other host) and redeploy. The frontend uses a publishable/anon key only; never add a Supabase service-role key to client code. The `products` table has RLS enabled with public SELECT restricted to active listings.
 
-## Run locally
+## Local development
 
 `npm install`
 
@@ -20,6 +19,10 @@ The browser connection uses only the public anon/publishable key. Row Level Secu
 
 `npm run build`
 
-## Cloudflare
+## Product data
 
-Deploy this Next.js app using Cloudflare's supported Next.js Workers setup. The project root is the repository root; do not set `scroll3d-next` as the build root anymore.
+Manage products in Supabase. The storefront fetches active products ordered by `sort_order`, uses `image` / `images` for the product card and detail gallery, and reads `description`, `price`, `currency`, `category`, `tags`, and Etsy listing links from the same row. Etsy remains the purchase/checkout destination; the cart is currently a front-end preview.
+
+## Deployment
+
+Deploy the Next.js app from the repository root. Set the two Supabase public environment variables in the host's deployment settings before publishing the updated site.
