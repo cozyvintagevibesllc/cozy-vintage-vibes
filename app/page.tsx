@@ -46,18 +46,25 @@ export default function Home() {
   }, []);
 
   const shopSections = ["Religious", "T-shirts & Designs", "Nursery & Baby Gifts", "planner", "home wall art decor", "christian", "Coffee Mug", "Entrepreneurs Motivation", "Dads Day gift", "Photoframe", "stickers"];
+  // Classify using product title, Etsy category, and tags only.
+  // Long descriptions include generic gift/decor terms that caused false matches.
   const productSection = (p: Product) => {
-    const text = [p.title, p.description, p.category, ...(p.tags ?? [])].join(" ").toLowerCase();
-    if (/christian|jesus|bible|scripture|hebrews|faith over fear|fruit of the spirit/.test(text)) return "christian";
-    if (/hindu|murugan|ganesha|ganesh|vinayagar|lakshmi|balaji|shiva|krishna|hanuman|durga|sai baba|pooja|devotional|religious|goddess|buddha|temple|spiritual/.test(text)) return "Religious";
-    if (/nursery|baby|newborn|infant|kids room|child|daughter|son|baby shower/.test(text)) return "Nursery & Baby Gifts";
-    if (/planner|budget|savings|tracker|challenge bundle|envelope|finance|goal sheet|organizer/.test(text)) return "planner";
-    if (/coffee mug|mug|cup\b/.test(text)) return "Coffee Mug";
-    if (/sticker|decal|uv dtf/.test(text)) return "stickers";
-    if (/photoframe|photo frame|framed poster|framed print/.test(text)) return "Photoframe";
-    if (/dad|father|fathers day|father's day|daddy|grandpa|garage|farmer dad/.test(text)) return "Dads Day gift";
-    if (/entrepreneur|business motivation|hustle|boss babe|girl boss|business owner|motivation/.test(text)) return "Entrepreneurs Motivation";
-    if (/t-shirt|t shirt|tee\b|shirt|sweatshirt|hoodie|png design|cricut|shirt design/.test(text)) return "T-shirts & Designs";
+    const title = (p.title || "").toLowerCase();
+    const category = (p.category || "").toLowerCase();
+    const tags = (p.tags ?? []).join(" ").toLowerCase();
+    const text = title + " " + tags;
+
+    // Product format wins before broad themes (e.g. devotional stickers).
+    if (/sticker|decal|uv dtf/.test(title) || /sticker|decal|uv_dtf/.test(tags)) return "stickers";
+    if (/ceramic mug|coffee mug|mug|cup/.test(title)) return "Coffee Mug";
+    if (/savings challenge|budget planner|budget pdf|tracker|100 envelope|no spend|finance planner|goal sheet/.test(title)) return "planner";
+    if (/t-shirt|t shirt|graphic tee|tee|sweatshirt|hoodie|shirt design|printable png/.test(title)) return "T-shirts & Designs";
+    if (/vanity plate|dad|father|fathers day|father's day|daddy|grandpa|farmer dad|truck driver dad/.test(title)) return "Dads Day gift";
+    if (/entrepreneur|handle your business|business like a boss|business motivation|boss babe|girl boss|own your vibe/.test(title)) return "Entrepreneurs Motivation";
+    if (/photo frame|photoframe|framed poster|framed print/.test(title)) return "Photoframe";
+    if (/christian|jesus|bible verse|scripture|hebrews|faith over fear|fruit of the spirit|lion of judah/.test(text) || category === "faith & grace") return "christian";
+    if (/nursery|baby girl|newborn|infant|woodland nursery|mother and child|baby shower|kids room/.test(title) || (category === "nursery" && !/krishna/.test(title))) return "Nursery & Baby Gifts";
+    if (/hindu|murugan|ganesha|ganesh|vinayagar|lakshmi|balaji|shiva|krishna|hanuman|durga|sai baba|pooja|devotional|religious|goddess|buddha|temple|spiritual|ayyappa|meenakshi|nataraja|venkateshwara/.test(text) || category === "devotional gallery") return "Religious";
     return "home wall art decor";
   };
   const categorized = useMemo(() => products.map(p => ({ ...p, category: productSection(p) })), [products]);
@@ -72,7 +79,7 @@ export default function Home() {
     return list;
   }, [section, categorized, search, sort]);
   const categoryHighlights = useMemo(() => sections.filter(s => s !== "All Products").slice(0, 4).map(category => ({
-    category, product: products.find(p => p.category === category)
+    category, product: categorized.find(p => p.category === category)
   })).filter(x => x.product), [sections, products]);
   const etsyLink = (p: Product) => p.etsy_url && p.etsy_url.includes("etsy.com/listing") ? p.etsy_url : etsyShop;
   const money = (p: Product) => new Intl.NumberFormat("en-US", { style: "currency", currency: p.currency || "USD" }).format(Number(p.price || 0));
