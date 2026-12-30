@@ -14,3 +14,25 @@ footer{padding:30px 6vw;display:flex;justify-content:space-between;gap:20px;alig
 
 /* Refined luxury finish */
 .brand{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:2.6px}.brand span{font-family:'Manrope',sans-serif;font-size:9px;letter-spacing:3.5px}.announcement{background:var(--forest);letter-spacing:1.8px}.top{background:rgba(251,248,241,.94)}.welcome{position:relative}.welcome h1{letter-spacing:-1.5px}.heroFrame{border:1px solid #bca785;background:#d8c7ae;padding:16px}.heroStamp{border:1px solid #d7c6a7}.categoryTile{box-shadow:0 10px 25px #34271912}.categoryTile img{filter:saturate(.88)}.shop{background:#fbf8f1}.shop aside button.active{background:#e6dac7;border-left:2px solid var(--gold)}.productImage{background:#e8dece}.product h3{font-size:20px}.darkBtn{background:var(--forest);letter-spacing:.4px}.darkBtn:hover{background:#425847}.buyEtsy{background:var(--forest)!important}.brandStory{background:linear-gradient(120deg,#e5dac8,#f1e9dc)}
+
+
+/* Etsy customer reviews */
+.reviewsSection{padding:72px 8vw 68px;background:#fbf8f1;border-top:1px solid var(--line)}
+.reviewsHeader{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:30px}
+.reviewsHeader h2{font:500 clamp(32px,4vw,46px) 'Cormorant Garamond',serif;line-height:1.1;margin:9px 0}
+.reviewsHeader h2 em{color:var(--gold)}
+.reviewScore{display:flex;flex-direction:column;gap:6px;padding-bottom:6px}
+.reviewScore strong{font:600 23px 'Manrope',sans-serif;color:var(--forest)}
+.reviewScore strong span{font-size:14px;color:var(--gold);letter-spacing:2px;margin-left:8px}
+.reviewScore small{font-size:10px;color:var(--muted)}
+.reviewsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.reviewCard{padding:25px;background:#f4eee4;border:1px solid #e5dac8;display:flex;flex-direction:column;min-height:210px}
+.reviewStars{color:var(--gold);letter-spacing:2px;font-size:13px}
+.reviewCard blockquote{margin:15px 0 22px;font:500 18px 'Cormorant Garamond',serif;line-height:1.45;color:#3b4038;flex:1}
+.reviewer{margin:0 0 5px;font-size:11px;font-weight:700;color:var(--forest)}
+.reviewer span{font-weight:400;color:var(--muted)}
+.reviewCard>small{font-size:9px;color:#8a7c6b;letter-spacing:.5px}
+.reviewsFootnote{font-size:10px;color:var(--muted);margin:22px 0 0}
+.reviewsFootnote a{color:#8b6b42;text-decoration:none;border-bottom:1px solid #b08b55;margin-left:5px}
+@media(max-width:700px){.reviewsSection{padding:48px 5vw}.reviewsHeader{align-items:start;flex-direction:column}.reviewsGrid{grid-template-columns:1fr 1fr;gap:10px}.reviewCard{padding:18px;min-height:190px}.reviewCard blockquote{font-size:17px}}
+@media(max-width:390px){.reviewsGrid{grid-template-columns:1fr}}
