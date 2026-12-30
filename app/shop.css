@@ -67,3 +67,10 @@ footer{padding:30px 6vw;display:flex;justify-content:space-between;gap:20px;alig
 .footerBrand{width:115px;height:auto;display:flex;align-items:center}
 .footerBrand img{width:100%;height:auto;object-fit:contain}
 @media(max-width:760px){.shopInfoSections{grid-template-columns:1fr;padding:42px 5vw}.shopInfoCard{padding:25px}.policyList{grid-template-columns:1fr}.brandStoryLogo{width:200px}}
+
+
+/* Floating Child Muruga peacock-cart artwork at the bottom-right of the storefront */
+.floatingMurugaCart{position:fixed;right:18px;bottom:16px;z-index:45;display:block;width:clamp(100px,14vw,170px);max-height:190px;filter:drop-shadow(0 5px 12px #33271930);transition:transform .2s ease}
+.floatingMurugaCart img{display:block;width:100%;height:auto;max-height:190px;object-fit:contain}
+.floatingMurugaCart:hover{transform:translateY(-5px)}
+@media(max-width:600px){.floatingMurugaCart{right:10px;bottom:10px;width:92px;max-height:125px}.floatingMurugaCart img{max-height:125px}}
