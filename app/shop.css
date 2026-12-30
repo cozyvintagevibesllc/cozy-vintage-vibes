@@ -53,3 +53,17 @@ footer{padding:30px 6vw;display:flex;justify-content:space-between;gap:20px;alig
 .etsyDiscover{display:inline-flex;align-items:center;gap:12px}
 .etsyDiscover img{width:40px;height:40px;object-fit:contain;background:#f7f3eb;border-radius:50%;padding:2px}
 @media(max-width:700px){.brand{max-width:150px;height:48px}.footerBrand{width:130px;height:48px}.storyMark{width:190px}}
+
+.shopInfoSections{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;padding:68px 8vw;background:#f8f3e9;border-top:1px solid #e4d7c1}
+.shopInfoCard{background:#fffdf8;border:1px solid #e4d7c1;padding:34px 38px;box-shadow:0 12px 32px #47351b08}
+.shopInfoCard h2{font:500 clamp(30px,3.5vw,42px) 'Cormorant Garamond',serif;line-height:1.12;margin:12px 0 20px;color:#26372e}
+.shopInfoCard h2 em{color:#9d7946}
+.shopInfoCard>p:not(.eyebrow){font-size:13px;line-height:1.85;color:#655b4e}
+.shopInfoCard>a{display:inline-block;margin-top:20px;font-size:11px;color:#74562e;text-decoration:none;border-bottom:1px solid #b08b55;padding-bottom:4px}
+.policyList{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
+.policyList h3{font:600 12px 'Manrope',sans-serif;color:#26372e;margin:0 0 7px}
+.policyList p{font-size:11px;line-height:1.7;color:#655b4e;margin:0}
+.brandStoryLogo{display:block;width:min(300px,100%);height:auto;object-fit:contain;margin:auto}
+.footerBrand{width:115px;height:auto;display:flex;align-items:center}
+.footerBrand img{width:100%;height:auto;object-fit:contain}
+@media(max-width:760px){.shopInfoSections{grid-template-columns:1fr;padding:42px 5vw}.shopInfoCard{padding:25px}.policyList{grid-template-columns:1fr}.brandStoryLogo{width:200px}}
