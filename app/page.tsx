@@ -91,7 +91,7 @@ export default function Home() {
     <main className="store">
       <div className="announcement">A little art. A lot of heart. · Discover something lovely for your home</div>
       <header className="top">
-        <a className="brand" href="#" aria-label="Cozy Vintage Vibes home"><img src="/logo.png" alt="Cozy Vintage Vibes LLC circular lotus seal logo" /></a>
+        <a className="brand" href="#" aria-label="Cozy Vintage Vibes home"><img src="/logo/cvv-logo.png" alt="Cozy Vintage Vibes LLC circular lotus seal logo" /></a>
         <nav><a href="#collections">Collections</a><a href="#shop">Shop all</a><a href={etsyShop} target="_blank" rel="noreferrer">Etsy Store ↗</a><a href="#about">About</a><a href="#policies">Policies</a><a href="#reviews">Reviews</a></nav>
       </header>
       <section className="welcome">
@@ -120,7 +120,7 @@ export default function Home() {
           </article>;})}</div>
         </div>
       </section>
-      <section className="brandStory"><div className="storyLogoWrap"><img className="brandStoryLogo" src="/logo.png" alt="Cozy Vintage Vibes LLC original lotus seal logo" /></div><div><p className="eyebrow">A LITTLE ART. A LOT OF HEART.</p><h2>Thoughtful pieces.<br/><em>Beautifully yours.</em></h2><p>Discover meaningful wall art, cozy home accents, and thoughtful gifts curated to bring warmth and personality to everyday spaces.</p><a className="darkBtn etsyDiscover" href={etsyShop} target="_blank" rel="noreferrer">Explore our Etsy boutique <span>↗</span></a></div></section>
+      <section className="brandStory"><div className="storyLogoWrap"><img className="brandStoryLogo" src="/logo/cvv-logo.png" alt="Cozy Vintage Vibes LLC original lotus seal logo" /></div><div><p className="eyebrow">A LITTLE ART. A LOT OF HEART.</p><h2>Thoughtful pieces.<br/><em>Beautifully yours.</em></h2><p>Discover meaningful wall art, cozy home accents, and thoughtful gifts curated to bring warmth and personality to everyday spaces.</p><a className="darkBtn etsyDiscover" href={etsyShop} target="_blank" rel="noreferrer">Explore our Etsy boutique <span>↗</span></a></div></section>
       <section className="reviewsSection" id="reviews">
         <div className="reviewsHeader"><div><p className="eyebrow">KIND WORDS FROM OUR CUSTOMERS</p><h2>Little prints.<br/><em>Lovely reviews.</em></h2></div><div className="reviewScore"><strong>4.6 <span>★★★★★</span></strong><small>Shop rating on Etsy · 7 reviews</small></div></div>
         <div className="reviewsGrid">
@@ -142,7 +142,7 @@ export default function Home() {
         <div className="modalGallery">{(detailProduct.images?.length ? detailProduct.images : detailProduct.image ? [detailProduct.image] : []).map((src,i)=><img src={src} alt={`${detailProduct.title} image ${i+1}`} key={src+i} loading="lazy"/>)}</div><p className="category">{detailProduct.category}</p><h2>{detailProduct.title}</h2><p className="modalPrice">{money(detailProduct)}</p><div className="description">{detailProduct.description || "Product description coming soon."}</div>{detailProduct.tags?.length ? <p className="tagList">Tags: {detailProduct.tags.join(" · ")}</p> : null}<div className="modalActions"><a href={etsyLink(detailProduct)} target="_blank" rel="noreferrer">Buy on Etsy ↗</a></div>
       </section></div>}
       {cartOpen && <div className="cartPanel"><div className="cartTitle"><h2>Your bag</h2><button onClick={() => setCartOpen(false)}>×</button></div>{cart.length ? cart.map((p,i)=><div className="cartItem" key={p.id+i}><img src={p.image || p.images?.[0] || ""} alt=""/><span>{p.title}</span><b>{money(p)}</b></div>) : <p>Your bag is empty.</p>}<p className="cartNote">Online checkout isn't connected yet. Visit Etsy to complete your purchase securely.</p><a className="cartEtsy" href={etsyShop} target="_blank" rel="noreferrer">Continue shopping on Etsy ↗</a></div>}
-      <footer><div className="footerBrand"><img src="/logo.png" alt="Cozy Vintage Vibes LLC original lotus seal logo" /></div><span>Printable art for a home that feels like you.</span><div><a href={etsyShop} target="_blank" rel="noreferrer">Visit our Etsy boutique ↗</a><a href="#about">About us</a><a href="#policies">Shop policies</a><a href="#reviews">Customer reviews</a><a href="#shop">Browse Collection</a></div><small>© {new Date().getFullYear()} Cozy Vintage Vibes. Made with love.</small></footer>
+      <footer><div className="footerBrand"><img src="/logo/cvv-logo.png" alt="Cozy Vintage Vibes LLC original lotus seal logo" /></div><span>Printable art for a home that feels like you.</span><div><a href={etsyShop} target="_blank" rel="noreferrer">Visit our Etsy boutique ↗</a><a href="#about">About us</a><a href="#policies">Shop policies</a><a href="#reviews">Customer reviews</a><a href="#shop">Browse Collection</a></div><small>© {new Date().getFullYear()} Cozy Vintage Vibes. Made with love.</small></footer>
     </main>
   );
 }
