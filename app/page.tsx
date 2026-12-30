@@ -78,9 +78,11 @@ export default function Home() {
     if (sort === "name") list.sort((a,b) => a.title.localeCompare(b.title));
     return list;
   }, [section, categorized, search, sort]);
-  const categoryHighlights = useMemo(() => sections.filter(s => s !== "All Products").slice(0, 4).map(category => ({
+  const featuredCategories = ["home wall art decor", "Nursery & Baby Gifts", "Religious", "Coffee Mug"];
+  const categoryHighlights = useMemo(() => featuredCategories.map(category => ({
     category, product: categorized.find(p => p.category === category)
-  })).filter(x => x.product), [sections, products]);
+  })).filter(x => x.product), [categorized]);
+  const heroProduct = categorized.find(p => p.category === "home wall art decor") || categorized.find(p => p.category === "Nursery & Baby Gifts") || products[0];
   const etsyLink = (p: Product) => p.etsy_url && p.etsy_url.includes("etsy.com/listing") ? p.etsy_url : etsyShop;
   const money = (p: Product) => new Intl.NumberFormat("en-US", { style: "currency", currency: p.currency || "USD" }).format(Number(p.price || 0));
   const addToCart = (p: Product) => setCart(c => [...c, p]);
@@ -99,7 +101,7 @@ export default function Home() {
           <div className="heroActions"><a className="darkBtn" href="#shop">Shop the collection</a><a className="textBtn" href="#collections">Find your style ↗</a></div>
           <div className="heroNote"><span>✦ Thoughtfully curated</span><span>✦ Easy Etsy checkout</span></div>
         </div>
-        <div className="heroArt"><div className="heroFrame"><img src={products[0]?.image || products[0]?.images?.[0] || ""} alt={products[0]?.title || "Curated artwork"} /></div><span className="heroStamp">A HOME<br/>FULL OF<br/><em>HEART</em></span></div>
+        <div className="heroArt"><div className="heroFrame"><img src={heroProduct?.image || heroProduct?.images?.[0] || ""} alt={heroProduct?.title || "Curated artwork"} /></div><span className="heroStamp">A HOME<br/>FULL OF<br/><em>HEART</em></span></div>
       </section>
       <section className="collectionIntro" id="collections"><div><p className="eyebrow">A COLLECTION FOR EVERY CORNER</p><h2>Find a little <em>inspiration.</em></h2></div><p>From soulful devotional art to sweet nursery prints, discover pieces made to bring warmth and personality to your space.</p></section>
       <section className="categoryTiles">{categoryHighlights.map(({category,product},i) => <button className="categoryTile" key={category} onClick={() => {setSection(category);document.getElementById("shop")?.scrollIntoView({behavior:"smooth"});}}>
