@@ -45,16 +45,32 @@ export default function Home() {
     return () => { cancelled = true; };
   }, []);
 
-  const sections = useMemo(() => ["All Products", ...Array.from(new Set(products.map(p => p.category).filter(Boolean))).sort(),], [products]);
+  const shopSections = ["Religious", "T-shirts & Designs", "Nursery & Baby Gifts", "planner", "home wall art decor", "christian", "Coffee Mug", "Entrepreneurs Motivation", "Dads Day gift", "Photoframe", "stickers"];
+  const productSection = (p: Product) => {
+    const text = [p.title, p.description, p.category, ...(p.tags ?? [])].join(" ").toLowerCase();
+    if (/christian|jesus|bible|scripture|hebrews|faith over fear|fruit of the spirit/.test(text)) return "christian";
+    if (/hindu|murugan|ganesha|ganesh|vinayagar|lakshmi|balaji|shiva|krishna|hanuman|durga|sai baba|pooja|devotional|religious|goddess|buddha|temple|spiritual/.test(text)) return "Religious";
+    if (/nursery|baby|newborn|infant|kids room|child|daughter|son|baby shower/.test(text)) return "Nursery & Baby Gifts";
+    if (/planner|budget|savings|tracker|challenge bundle|envelope|finance|goal sheet|organizer/.test(text)) return "planner";
+    if (/coffee mug|mug|cup\b/.test(text)) return "Coffee Mug";
+    if (/sticker|decal|uv dtf/.test(text)) return "stickers";
+    if (/photoframe|photo frame|framed poster|framed print/.test(text)) return "Photoframe";
+    if (/dad|father|fathers day|father's day|daddy|grandpa|garage|farmer dad/.test(text)) return "Dads Day gift";
+    if (/entrepreneur|business motivation|hustle|boss babe|girl boss|business owner|motivation/.test(text)) return "Entrepreneurs Motivation";
+    if (/t-shirt|t shirt|tee\b|shirt|sweatshirt|hoodie|png design|cricut|shirt design/.test(text)) return "T-shirts & Designs";
+    return "home wall art decor";
+  };
+  const categorized = useMemo(() => products.map(p => ({ ...p, category: productSection(p) })), [products]);
+  const sections = useMemo(() => ["All Products", ...shopSections], []);
   const shown = useMemo(() => {
-    let list = section === "All Products" ? [...products] : products.filter(p => p.category === section);
+    let list = section === "All Products" ? [...categorized] : categorized.filter(p => p.category === section);
     const q = search.trim().toLowerCase();
     if (q) list = list.filter(p => [p.title, p.description, p.category, ...(p.tags ?? [])].some(v => String(v ?? "").toLowerCase().includes(q)));
     if (sort === "price-low") list.sort((a,b) => Number(a.price) - Number(b.price));
     if (sort === "price-high") list.sort((a,b) => Number(b.price) - Number(a.price));
     if (sort === "name") list.sort((a,b) => a.title.localeCompare(b.title));
     return list;
-  }, [section, products, search, sort]);
+  }, [section, categorized, search, sort]);
   const categoryHighlights = useMemo(() => sections.filter(s => s !== "All Products").slice(0, 4).map(category => ({
     category, product: products.find(p => p.category === category)
   })).filter(x => x.product), [sections, products]);
