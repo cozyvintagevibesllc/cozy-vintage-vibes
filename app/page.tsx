@@ -91,7 +91,7 @@ export default function Home() {
     <main className="store">
       <div className="announcement">A little art. A lot of heart. · Discover something lovely for your home</div>
       <header className="top">
-        <a className="brand" href="#" aria-label="Cozy Vintage Vibes home"><img src="/logo.webp" alt="Cozy Vintage Vibes LLC circular lotus seal logo" /></a>
+        <a className="brand" href="#" aria-label="Cozy Vintage Vibes home"><img src="/logo.png" alt="Cozy Vintage Vibes LLC circular lotus seal logo" /></a>
         <nav><a href="#collections">Collections</a><a href="#shop">Shop all</a><a href={etsyShop} target="_blank" rel="noreferrer">Etsy Store ↗</a></nav>
       </header>
       <section className="welcome">
