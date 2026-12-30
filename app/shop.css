@@ -82,3 +82,13 @@ footer{padding:30px 6vw;display:flex;justify-content:space-between;gap:20px;alig
 .brandName small{display:block;font:500 8px 'Manrope',sans-serif!important;letter-spacing:1.8px!important;margin-top:5px;color:#94764d}
 @media(max-width:760px){.top{padding:0 4vw}.top .brand img{width:38px;height:38px;flex-basis:38px}.brandName{font-size:12px!important;letter-spacing:1.2px!important}.brandName small{font-size:7px!important;letter-spacing:1px!important}.top nav{gap:13px}.top nav a{font-size:10px}}
 @media(max-width:520px){.brandName{font-size:10px!important;letter-spacing:.7px!important}.brandName small{display:none!important}.top nav{gap:9px}.top nav a{font-size:9px}.top nav a:nth-child(4),.top nav a:nth-child(5){display:none}}
+
+/* Final wordmark wrapping fix: preserve the full shop name on one line */
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.top .brand{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;flex:0 0 auto!important;width:max-content!important;max-width:none!important;min-width:max-content!important}
+.top .brand img{display:block!important;flex:0 0 48px!important;width:48px!important;height:48px!important}
+.top .brand .brandName{display:block!important;flex:0 0 auto!important;width:max-content!important;max-width:none!important;min-width:max-content!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;writing-mode:horizontal-tb!important;text-orientation:mixed!important;letter-spacing:1.6px!important;font-size:15px!important;line-height:1.2!important}
+.top .brand .brandName small{white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;letter-spacing:1.2px!important;font-size:8px!important}
+.top nav{margin-left:auto;flex:0 1 auto}
+@media(max-width:760px){.top{gap:12px}.top .brand img{flex-basis:38px!important;width:38px!important;height:38px!important}.top .brand .brandName{font-size:11px!important;letter-spacing:.8px!important}.top .brand .brandName small{font-size:7px!important;letter-spacing:.6px!important}.top nav{gap:10px}}
+@media(max-width:520px){.top .brand .brandName{font-size:10px!important;letter-spacing:.4px!important}.top .brand .brandName small{display:block!important;font-size:6px!important;letter-spacing:.4px!important}.top nav{gap:8px}.top nav a{font-size:9px}}
