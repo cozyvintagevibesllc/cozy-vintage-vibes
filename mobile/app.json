@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Cozy Vintage Vibes",
+    "slug": "cozy-vintage-vibes",
+    "scheme": "cozyvintagevibes",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/app-icon.png",
+    "splash": {
+      "backgroundColor": "#f7f3eb",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.cozyvintagevibes.shop"
+    },
+    "android": {
+      "package": "com.cozyvintagevibes.shop",
+      "adaptiveIcon": {
+        "backgroundColor": "#f7f3eb"
+      }
+    },
+    "plugins": []
+  }
+}
