@@ -74,3 +74,11 @@ footer{padding:30px 6vw;display:flex;justify-content:space-between;gap:20px;alig
 .floatingMurugaCart img{display:block;width:100%;height:auto;max-height:190px;object-fit:contain}
 .floatingMurugaCart:hover{transform:translateY(-5px)}
 @media(max-width:600px){.floatingMurugaCart{right:10px;bottom:10px;width:92px;max-height:125px}.floatingMurugaCart img{max-height:125px}}
+
+/* Header wordmark beside the original round seal */
+.top .brand{display:flex;flex:0 0 auto;max-width:none;width:auto;height:auto;gap:12px;align-items:center}
+.top .brand img{width:48px;height:48px;flex:0 0 48px;object-fit:contain}
+.brandName{display:block!important;font:600 15px 'Cormorant Garamond',serif!important;letter-spacing:2px!important;line-height:1.1;color:#26372e!important;white-space:nowrap}
+.brandName small{display:block;font:500 8px 'Manrope',sans-serif!important;letter-spacing:1.8px!important;margin-top:5px;color:#94764d}
+@media(max-width:760px){.top{padding:0 4vw}.top .brand img{width:38px;height:38px;flex-basis:38px}.brandName{font-size:12px!important;letter-spacing:1.2px!important}.brandName small{font-size:7px!important;letter-spacing:1px!important}.top nav{gap:13px}.top nav a{font-size:10px}}
+@media(max-width:520px){.brandName{font-size:10px!important;letter-spacing:.7px!important}.brandName small{display:none!important}.top nav{gap:9px}.top nav a{font-size:9px}.top nav a:nth-child(4),.top nav a:nth-child(5){display:none}}
