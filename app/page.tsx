@@ -91,7 +91,7 @@ export default function Home() {
     <main className="store">
       <div className="announcement">A little art. A lot of heart. · Discover something lovely for your home</div>
       <header className="top">
-        <a className="brand" href="#">COZY <span>VINTAGE VIBES</span></a>
+        <a className="brand" href="#" aria-label="Cozy Vintage Vibes home"><span className="brandSeal">CVV</span><span className="brandWordmark">COZY VINTAGE VIBES<small>LLC · ART FOR YOUR HOME</small></span></a>
         <nav><a href="#collections">Collections</a><a href="#shop">Shop all</a><a href={etsyShop} target="_blank" rel="noreferrer">Etsy Store ↗</a></nav>
       </header>
       <section className="welcome">
@@ -120,7 +120,7 @@ export default function Home() {
           </article>;})}</div>
         </div>
       </section>
-      <section className="brandStory"><div className="storyMark">CVV</div><div><p className="eyebrow">MADE FOR YOUR MOMENTS</p><h2>Little details.<br/><em>Lasting feeling.</em></h2><p>We believe the things we surround ourselves with should tell a story, spark a smile, and make everyday spaces feel a little more like us.</p><a className="darkBtn" href={etsyShop} target="_blank" rel="noreferrer">Discover us on Etsy ↗</a></div></section>
+      <section className="brandStory"><div className="storyLogoWrap"><div className="storyLogoMonogram">CVV</div><p>COZY VINTAGE VIBES LLC</p></div><div><p className="eyebrow">A LITTLE ART. A LOT OF HEART.</p><h2>Thoughtful pieces.<br/><em>Beautifully yours.</em></h2><p>Discover meaningful wall art, cozy home accents, and thoughtful gifts curated to bring warmth and personality to everyday spaces.</p><a className="darkBtn etsyDiscover" href={etsyShop} target="_blank" rel="noreferrer">Explore our Etsy boutique <span>↗</span></a></div></section>
       <section className="reviewsSection" id="reviews">
         <div className="reviewsHeader"><div><p className="eyebrow">KIND WORDS FROM OUR CUSTOMERS</p><h2>Little prints.<br/><em>Lovely reviews.</em></h2></div><div className="reviewScore"><strong>4.6 <span>★★★★★</span></strong><small>Shop rating on Etsy · 7 reviews</small></div></div>
         <div className="reviewsGrid">
@@ -138,7 +138,7 @@ export default function Home() {
         <div className="modalGallery">{(detailProduct.images?.length ? detailProduct.images : detailProduct.image ? [detailProduct.image] : []).map((src,i)=><img src={src} alt={`${detailProduct.title} image ${i+1}`} key={src+i} loading="lazy"/>)}</div><p className="category">{detailProduct.category}</p><h2>{detailProduct.title}</h2><p className="modalPrice">{money(detailProduct)}</p><div className="description">{detailProduct.description || "Product description coming soon."}</div>{detailProduct.tags?.length ? <p className="tagList">Tags: {detailProduct.tags.join(" · ")}</p> : null}<div className="modalActions"><a href={etsyLink(detailProduct)} target="_blank" rel="noreferrer">Buy on Etsy ↗</a></div>
       </section></div>}
       {cartOpen && <div className="cartPanel"><div className="cartTitle"><h2>Your bag</h2><button onClick={() => setCartOpen(false)}>×</button></div>{cart.length ? cart.map((p,i)=><div className="cartItem" key={p.id+i}><img src={p.image || p.images?.[0] || ""} alt=""/><span>{p.title}</span><b>{money(p)}</b></div>) : <p>Your bag is empty.</p>}<p className="cartNote">Online checkout isn't connected yet. Visit Etsy to complete your purchase securely.</p><a className="cartEtsy" href={etsyShop} target="_blank" rel="noreferrer">Continue shopping on Etsy ↗</a></div>}
-      <footer><b>COZY VINTAGE VIBES LLC</b><span>Printable art for a home that feels like you.</span><div><a href={etsyShop} target="_blank" rel="noreferrer">Etsy Shop ↗</a><a href="#shop">Browse Collection</a></div><small>© {new Date().getFullYear()} Cozy Vintage Vibes. Made with love.</small></footer>
+      <footer><div className="footerBrand"><span className="footerSeal">CVV</span><b>COZY VINTAGE VIBES LLC</b></div><span>Printable art for a home that feels like you.</span><div><a href={etsyShop} target="_blank" rel="noreferrer">Visit our Etsy boutique ↗</a><a href="#shop">Browse Collection</a></div><small>© {new Date().getFullYear()} Cozy Vintage Vibes. Made with love.</small></footer>
     </main>
   );
 }
