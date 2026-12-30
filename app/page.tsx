@@ -7,28 +7,19 @@ import "./shop.css";
 const etsyShop = "https://www.etsy.com/shop/COZYVINTAGEVIBES";
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-const supabase: SupabaseClient | null =
-  supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
+const supabase: SupabaseClient | null = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
 
 type Product = {
-  id: string;
-  title: string;
-  description: string | null;
-  price: number;
-  currency: string;
-  category: string;
-  image: string | null;
-  images: string[] | null;
-  etsy_url: string | null;
-  tags: string[] | null;
-  materials: string[] | null;
-  sku: string | null;
-  active: boolean;
+  id: string; title: string; description: string | null; price: number; currency: string;
+  category: string; image: string | null; images: string[] | null; etsy_url: string | null;
+  tags: string[] | null; materials: string[] | null; sku: string | null; active: boolean;
 };
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
   const [section, setSection] = useState("All Products");
+  const [search, setSearch] = useState("");
+  const [sort, setSort] = useState("featured");
   const [cart, setCart] = useState<Product[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [detailProduct, setDetailProduct] = useState<Product | null>(null);
@@ -39,16 +30,12 @@ export default function Home() {
     let cancelled = false;
     async function loadProducts() {
       if (!supabase) {
-        setLoadError("Supabase connection settings are missing. Add the public project URL and publishable key to your deployment environment.");
-        setLoading(false);
-        return;
+        setLoadError("Supabase connection settings are missing. Check the deployment environment.");
+        setLoading(false); return;
       }
-      const { data, error } = await supabase
-        .from("products")
+      const { data, error } = await supabase.from("products")
         .select("id,title,description,price,currency,category,image,images,etsy_url,tags,materials,sku,active")
-        .eq("active", true)
-        .order("sort_order", { ascending: true })
-        .order("title", { ascending: true });
+        .eq("active", true).order("sort_order", { ascending: true }).order("title", { ascending: true });
       if (cancelled) return;
       if (error) setLoadError("We couldn't load the collection. Please refresh in a moment.");
       else setProducts((data ?? []) as Product[]);
@@ -58,63 +45,63 @@ export default function Home() {
     return () => { cancelled = true; };
   }, []);
 
-  const sections = useMemo(
-    () => ["All Products", ...Array.from(new Set(products.map((p) => p.category).filter(Boolean))).sort()],
-    [products]
-  );
-  const shown = useMemo(
-    () => section === "All Products" ? products : products.filter((p) => p.category === section),
-    [section, products]
-  );
-  const etsyLink = (p: Product) => p.etsy_url && p.etsy_url.includes("etsy.com/listing")
-    ? p.etsy_url
-    : etsyShop;
+  const sections = useMemo(() => ["All Products", ...Array.from(new Set(products.map(p => p.category).filter(Boolean))).sort(),], [products]);
+  const shown = useMemo(() => {
+    let list = section === "All Products" ? [...products] : products.filter(p => p.category === section);
+    const q = search.trim().toLowerCase();
+    if (q) list = list.filter(p => [p.title, p.description, p.category, ...(p.tags ?? [])].some(v => String(v ?? "").toLowerCase().includes(q)));
+    if (sort === "price-low") list.sort((a,b) => Number(a.price) - Number(b.price));
+    if (sort === "price-high") list.sort((a,b) => Number(b.price) - Number(a.price));
+    if (sort === "name") list.sort((a,b) => a.title.localeCompare(b.title));
+    return list;
+  }, [section, products, search, sort]);
+  const categoryHighlights = useMemo(() => sections.filter(s => s !== "All Products").slice(0, 4).map(category => ({
+    category, product: products.find(p => p.category === category)
+  })).filter(x => x.product), [sections, products]);
+  const etsyLink = (p: Product) => p.etsy_url && p.etsy_url.includes("etsy.com/listing") ? p.etsy_url : etsyShop;
+  const money = (p: Product) => new Intl.NumberFormat("en-US", { style: "currency", currency: p.currency || "USD" }).format(Number(p.price || 0));
+  const addToCart = (p: Product) => setCart(c => [...c, p]);
 
   return (
     <main className="store">
+      <div className="announcement">A little art. A lot of heart. · Discover something lovely for your home</div>
       <header className="top">
         <a className="brand" href="#">COZY <span>VINTAGE VIBES</span></a>
-        <nav><a href="#shop">Shop</a><a href={etsyShop} target="_blank" rel="noreferrer">Etsy Store ↗</a><button className="cartBtn" onClick={() => setCartOpen(!cartOpen)}>Cart ({cart.length})</button></nav>
+        <nav><a href="#collections">Collections</a><a href="#shop">Shop all</a><a href={etsyShop} target="_blank" rel="noreferrer">Etsy Store ↗</a><button className="cartBtn" onClick={() => setCartOpen(!cartOpen)} aria-label="Open cart">Bag ({cart.length})</button></nav>
       </header>
       <section className="welcome">
-        <p className="eyebrow">PRINTABLE ART • MADE WITH LOVE</p>
-        <h1>Make your space<br/><em>feel like home.</em></h1>
-        <p>Thoughtful digital wall art, cozy prints, and little things that make a room yours.</p>
-        <a className="darkBtn" href="#shop">Explore the collection</a>
+        <div className="heroCopy"><p className="eyebrow">ART FOR THE EVERYDAY MAGIC</p>
+          <h1>Make your space<br/><em>feel like home.</em></h1>
+          <p>Thoughtful wall art, meaningful prints, and little details that make a room feel uniquely yours.</p>
+          <div className="heroActions"><a className="darkBtn" href="#shop">Shop the collection</a><a className="textBtn" href="#collections">Find your style ↗</a></div>
+          <div className="heroNote"><span>✦ Thoughtfully curated</span><span>✦ Easy Etsy checkout</span></div>
+        </div>
+        <div className="heroArt"><div className="heroFrame"><img src={products[0]?.image || products[0]?.images?.[0] || ""} alt={products[0]?.title || "Curated artwork"} /></div><span className="heroStamp">A HOME<br/>FULL OF<br/><em>HEART</em></span></div>
       </section>
+      <section className="collectionIntro" id="collections"><div><p className="eyebrow">A COLLECTION FOR EVERY CORNER</p><h2>Find a little <em>inspiration.</em></h2></div><p>From soulful devotional art to sweet nursery prints, discover pieces made to bring warmth and personality to your space.</p></section>
+      <section className="categoryTiles">{categoryHighlights.map(({category,product},i) => <button className="categoryTile" key={category} onClick={() => {setSection(category);document.getElementById("shop")?.scrollIntoView({behavior:"smooth"});}}>
+        <img src={product?.image || product?.images?.[0] || ""} alt="" loading="lazy"/><span className="tileShade"/><span className="tileText"><small>EXPLORE {String(i+1).padStart(2,"0")}</small><b>{category}</b><i>Shop collection ↗</i></span>
+      </button>)}</section>
       <section className="shop" id="shop">
-        <aside><h2>Shop by section</h2>{sections.map(s => <button key={s} className={section === s ? "active" : ""} onClick={() => setSection(s)}>{s}<span>›</span></button>)}<a className="etsySide" href={etsyShop} target="_blank" rel="noreferrer">Visit our Etsy shop ↗</a></aside>
+        <aside><h2>Shop by category</h2>{sections.map(s => <button key={s} className={section === s ? "active" : ""} onClick={() => setSection(s)}>{s}<span>›</span></button>)}<a className="etsySide" href={etsyShop} target="_blank" rel="noreferrer">Visit our Etsy shop ↗</a></aside>
         <div className="catalog">
-          <div className="catalogHead"><div><p className="eyebrow">OUR COLLECTION</p><h2>{section}</h2></div><span>{loading ? "Loading…" : `${shown.length} designs`}</span></div>
-          {loading && <p>Loading products from our catalog…</p>}
-          {!loading && loadError && <p role="alert">{loadError}</p>}
-          {!loading && !loadError && shown.length === 0 && <p>Products will appear here as soon as they are available.</p>}
-          <div className="grid">{shown.map(p => {
-            const cover = p.image || p.images?.[0] || "";
-            return <article className="product" key={p.id}>
-              <button className="productImage imageButton" onClick={() => setDetailProduct(p)} aria-label={`View details for ${p.title}`}>
-                {cover ? <img src={cover} alt={p.title} loading="lazy"/> : <span className="imageFallback">COZY VINTAGE VIBES</span>}
-              </button>
-              <p className="category">{p.category}</p><h3>{p.title}</h3>
-              <button className="detailsLink" onClick={() => setDetailProduct(p)}>View product details</button>
-              <div className="productFoot"><strong>{new Intl.NumberFormat("en-US", { style: "currency", currency: p.currency || "USD" }).format(Number(p.price || 0))}</strong><div className="actions"><a href={etsyLink(p)} target="_blank" rel="noreferrer">Buy on Etsy</a><button onClick={() => setCart(c => [...c, p])}>Add to Cart</button></div></div>
-            </article>;
-          })}</div>
+          <div className="catalogHead"><div><p className="eyebrow">THE SHOP</p><h2>{section}</h2></div><span>{loading ? "Loading…" : `${shown.length} designs`}</span></div>
+          <div className="catalogTools"><label className="searchBox"><span>⌕</span><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search artwork, themes, collections…" aria-label="Search products"/></label><select value={sort} onChange={e => setSort(e.target.value)} aria-label="Sort products"><option value="featured">Sort: Featured</option><option value="name">Name: A–Z</option><option value="price-low">Price: Low to high</option><option value="price-high">Price: High to low</option></select></div>
+          {loading && <p>Loading products from our catalog…</p>}{!loading && loadError && <p role="alert">{loadError}</p>}{!loading && !loadError && shown.length === 0 && <p className="emptyState">No designs found. Try another search or category.</p>}
+          <div className="grid">{shown.map(p => {const cover = p.image || p.images?.[0] || "";return <article className="product" key={p.id}>
+            <button className="productImage imageButton" onClick={() => setDetailProduct(p)} aria-label={`View details for ${p.title}`}>{cover ? <img src={cover} alt={p.title} loading="lazy"/> : <span className="imageFallback">COZY VINTAGE VIBES</span>}<span className="quickView">Quick view +</span></button>
+            <p className="category">{p.category}</p><h3>{p.title}</h3><button className="detailsLink" onClick={() => setDetailProduct(p)}>View details ↗</button>
+            <div className="productFoot"><strong>{money(p)}</strong><div className="actions"><a href={etsyLink(p)} target="_blank" rel="noreferrer">Buy on Etsy</a><button onClick={() => addToCart(p)}>Add to Bag +</button></div></div>
+          </article>;})}</div>
         </div>
       </section>
-      {detailProduct && <div className="modalBackdrop" role="presentation" onClick={() => setDetailProduct(null)}>
-        <section className="productModal" role="dialog" aria-modal="true" aria-label={detailProduct.title} onClick={e => e.stopPropagation()}>
-          <button className="modalClose" onClick={() => setDetailProduct(null)} aria-label="Close details">×</button>
-          <div className="modalGallery">{(detailProduct.images?.length ? detailProduct.images : detailProduct.image ? [detailProduct.image] : []).map((src, i) => <img src={src} alt={`${detailProduct.title} image ${i + 1}`} key={src + i} loading="lazy"/>)}</div>
-          <p className="category">{detailProduct.category}</p><h2>{detailProduct.title}</h2>
-          <p className="modalPrice">{new Intl.NumberFormat("en-US", { style: "currency", currency: detailProduct.currency || "USD" }).format(Number(detailProduct.price || 0))}</p>
-          <div className="description">{detailProduct.description || "Product description coming soon."}</div>
-          {detailProduct.tags?.length ? <p className="tagList">Tags: {detailProduct.tags.join(" · ")}</p> : null}
-          <div className="modalActions"><a href={etsyLink(detailProduct)} target="_blank" rel="noreferrer">Buy on Etsy</a><button onClick={() => { setCart(c => [...c, detailProduct]); setDetailProduct(null); }}>Add to Cart</button></div>
-        </section>
-      </div>}
-      {cartOpen && <div className="cartPanel"><div className="cartTitle"><h2>Your cart</h2><button onClick={() => setCartOpen(false)}>×</button></div>{cart.length ? cart.map((p, i) => <div className="cartItem" key={p.id + i}><img src={p.image || p.images?.[0] || ""} alt=""/><span>{p.title}</span><b>{new Intl.NumberFormat("en-US", { style: "currency", currency: p.currency || "USD" }).format(Number(p.price || 0))}</b></div>) : <p>Your cart is empty.</p>}<p className="cartNote">Checkout is not connected yet. Buy on Etsy to complete your purchase.</p></div>}
-      <footer><b>COZY VINTAGE VIBES LLC</b><span>Printable art for a home that feels like you.</span><a href={etsyShop} target="_blank" rel="noreferrer">Shop on Etsy ↗</a></footer>
+      <section className="brandStory"><div className="storyMark">CVV</div><div><p className="eyebrow">MADE FOR YOUR MOMENTS</p><h2>Little details.<br/><em>Lasting feeling.</em></h2><p>We believe the things we surround ourselves with should tell a story, spark a smile, and make everyday spaces feel a little more like us.</p><a className="darkBtn" href={etsyShop} target="_blank" rel="noreferrer">Discover us on Etsy ↗</a></div></section>
+      <section className="newsletterNote"><p className="eyebrow">YOUR NEXT FAVORITE PRINT IS WAITING</p><h2>Make room for <em>something lovely.</em></h2><a className="darkBtn" href="#shop">Browse all {products.length} designs</a></section>
+      {detailProduct && <div className="modalBackdrop" role="presentation" onClick={() => setDetailProduct(null)}><section className="productModal" role="dialog" aria-modal="true" aria-label={detailProduct.title} onClick={e => e.stopPropagation()}><button className="modalClose" onClick={() => setDetailProduct(null)} aria-label="Close details">×</button>
+        <div className="modalGallery">{(detailProduct.images?.length ? detailProduct.images : detailProduct.image ? [detailProduct.image] : []).map((src,i)=><img src={src} alt={`${detailProduct.title} image ${i+1}`} key={src+i} loading="lazy"/>)}</div><p className="category">{detailProduct.category}</p><h2>{detailProduct.title}</h2><p className="modalPrice">{money(detailProduct)}</p><div className="description">{detailProduct.description || "Product description coming soon."}</div>{detailProduct.tags?.length ? <p className="tagList">Tags: {detailProduct.tags.join(" · ")}</p> : null}<div className="modalActions"><a href={etsyLink(detailProduct)} target="_blank" rel="noreferrer">Buy on Etsy ↗</a><button onClick={() => {addToCart(detailProduct);setDetailProduct(null);}}>Add to Bag +</button></div>
+      </section></div>}
+      {cartOpen && <div className="cartPanel"><div className="cartTitle"><h2>Your bag</h2><button onClick={() => setCartOpen(false)}>×</button></div>{cart.length ? cart.map((p,i)=><div className="cartItem" key={p.id+i}><img src={p.image || p.images?.[0] || ""} alt=""/><span>{p.title}</span><b>{money(p)}</b></div>) : <p>Your bag is empty.</p>}<p className="cartNote">Online checkout isn't connected yet. Visit Etsy to complete your purchase securely.</p><a className="cartEtsy" href={etsyShop} target="_blank" rel="noreferrer">Continue shopping on Etsy ↗</a></div>}
+      <footer><b>COZY VINTAGE VIBES LLC</b><span>Printable art for a home that feels like you.</span><div><a href={etsyShop} target="_blank" rel="noreferrer">Etsy Shop ↗</a><a href="#shop">Browse Collection</a></div><small>© {new Date().getFullYear()} Cozy Vintage Vibes. Made with love.</small></footer>
     </main>
   );
 }
