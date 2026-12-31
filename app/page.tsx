@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
-import "./shop.css";
+import "./shop.css";\nimport ShopAgent from "./ShopAgent";
 
 const etsyShop = "https://www.etsy.com/shop/COZYVINTAGEVIBES";
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -145,7 +145,7 @@ export default function Home() {
       <a className="floatingMurugaCart" href="#shop" aria-label="Browse Cozy Vintage Vibes collection">
         <img src="/logo/Child%20Muruga%20with%20Floral%20Peacock%20Cart.png" alt="Child Muruga with Floral Peacock Cart" />
       </a>
-      <footer><div className="footerBrand"><img src="/logo/cvvlogo.png" alt="Cozy Vintage Vibes LLC original lotus seal logo" /></div><span>Printable art for a home that feels like you.</span><div><a href={etsyShop} target="_blank" rel="noreferrer">Visit our Etsy boutique ↗</a><a href="#about">About us</a><a href="#policies">Shop policies</a><a href="#reviews">Customer reviews</a><a href="#shop">Browse Collection</a></div><small>© {new Date().getFullYear()} Cozy Vintage Vibes. Made with love.</small></footer>
+      <ShopAgent />\n      <footer><div className="footerBrand"><img src="/logo/cvvlogo.png" alt="Cozy Vintage Vibes LLC original lotus seal logo" /></div><span>Printable art for a home that feels like you.</span><div><a href={etsyShop} target="_blank" rel="noreferrer">Visit our Etsy boutique ↗</a><a href="#about">About us</a><a href="#policies">Shop policies</a><a href="#reviews">Customer reviews</a><a href="#shop">Browse Collection</a></div><small>© {new Date().getFullYear()} Cozy Vintage Vibes. Made with love.</small></footer>
     </main>
   );
 }
