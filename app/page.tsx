@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
-import "./shop.css";\nimport ShopAgent from "./ShopAgent";
+import "./shop.css";\nimport ShopAgent from "./ShopAgent";\nimport "./shop-agent.css";
 
 const etsyShop = "https://www.etsy.com/shop/COZYVINTAGEVIBES";
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
