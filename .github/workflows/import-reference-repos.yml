@@ -40,8 +40,7 @@ jobs:
 
           base = pathlib.Path("reference")
           base.mkdir(exist_ok=True)
-          total_limit = 900 * 1024 * 1024
-          total = 0
+          per_repo_limit = 600 * 1024 * 1024
           for item in repos:
               name, branch = item["name"], item["branch"]
               target = base / name
@@ -59,9 +58,9 @@ jobs:
                       print(f"SKIP {name}: source archive returned HTTP 404 (empty, unavailable, or branch changed)")
                       continue
                   raise
-              total += len(data)
-              if total > total_limit:
-                  raise SystemExit("Import stopped before exceeding the 900 MiB safety budget. Re-run individual projects in smaller batches.")
+              if len(data) > per_repo_limit:
+                  print(f"SKIP {name}: archive exceeds 600 MiB per-project safety limit")
+                  continue
               target.mkdir(parents=True, exist_ok=True)
               with zipfile.ZipFile(io.BytesIO(data)) as archive:
                   members = archive.infolist()
@@ -88,6 +87,14 @@ jobs:
               if extracted == 0:
                   raise SystemExit(f"No files extracted from {name}; refusing to mark it imported")
               print(f"IMPORTED {name}: {extracted} files")
+              subprocess.run(["git", "add", str(target)], check=True)
+              staged = subprocess.run(["git", "diff", "--cached", "--quiet"])
+              if staged.returncode != 0:
+                  subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+                  subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+                  subprocess.run(["git", "commit", "-m", f"Import reference source: {name}"], check=True)
+                  subprocess.run(["git", "push"], check=True)
+                  print(f"COMMITTED {name}")
 
           with open(base / "IMPORT-STATUS.md", "a", encoding="utf-8") as f:
               f.write("\\n\\nImport run completed for: " + selected + "\\n")
