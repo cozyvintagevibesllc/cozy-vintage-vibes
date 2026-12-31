@@ -29,7 +29,7 @@ jobs:
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, os, pathlib, subprocess, urllib.request, zipfile, io
+          import json, os, pathlib, subprocess, urllib.request, urllib.error, zipfile, io
 
           repos = [{"name":"noolam-saree-showcase","branch":"main","size":10342},{"name":"restaurant-premium","branch":"main","size":12083},{"name":"cineverse-showcase","branch":"main","size":5588},{"name":"vikram-nila-wedding-showcase","branch":"main","size":22702},{"name":"kilnhouse-tin-can-playbook","branch":"main","size":25537},{"name":"3d-table-booking","branch":"main","size":34441},{"name":"ktm-bikeville-showcase","branch":"main","size":9892},{"name":"alagappan567","branch":"main","size":2757},{"name":"perfume-ecorce-showcase","branch":"main","size":21879},{"name":"bus-3d-ticket-booking-website-showcase","branch":"main","size":27604},{"name":"bayline-showcase","branch":"main","size":4579},{"name":"cafe-3d-scroll","branch":"main","size":85473},{"name":"lipstick-3d-site-notes","branch":"main","size":15664},{"name":"lays-crunch-experience","branch":"main","size":8477},{"name":"travel-agency","branch":"main","size":22679},{"name":"vinara-website-build-story","branch":"main","size":10524},{"name":"shoe-showcase","branch":"main","size":2920},{"name":"matchday-arena-showcase","branch":"main","size":10603},{"name":"uniq-burger-3d-website-showcase","branch":"main","size":6716},{"name":"premier-resort-3d-website-showcase","branch":"main","size":12393},{"name":"aarav-meera-wedding-showcase","branch":"main","size":4209},{"name":"miravane-real-estate-3d-website-showcase","branch":"main","size":9552},{"name":"surge","branch":"main","size":93884},{"name":"Game-of-Thrones","branch":"master","size":33362},{"name":"Drift-ecommerce","branch":"main","size":109978},{"name":"moana","branch":"master","size":3552},{"name":"aruvi-saree","branch":"main","size":5652},{"name":"icecream-shop","branch":"main","size":0},{"name":"dinosaur","branch":"master","size":14537},{"name":"car","branch":"main","size":32231},{"name":"godzilla","branch":"master","size":10750},{"name":"spiderman","branch":"master","size":58298},{"name":"aerionGt-master","branch":"main","size":15197},{"name":"fanta","branch":"main","size":128528},{"name":"avatar","branch":"main","size":430411},{"name":"THAR","branch":"main","size":48226},{"name":"perfume","branch":"main","size":29760},{"name":"meridian-dev","branch":"master","size":33098},{"name":"tideline-train-booking-3d-website-showcase","branch":"main","size":5759},{"name":"dada-bhai-biriyani-3d-website-showcase","branch":"main","size":7725},{"name":"sky-gardens-real-estate-3d-website-showcase","branch":"main","size":7684},{"name":"jema-delicacy-fried-chicken-3d-website-showcase","branch":"main","size":2203}]
           selected = os.environ.get("SELECTED", "").strip() or "all"
@@ -51,19 +51,31 @@ jobs:
               url = f"https://codeload.github.com/alagappan567/{name}/zip/refs/heads/{branch}"
               print(f"Downloading {name} ({branch})")
               req = urllib.request.Request(url, headers={"User-Agent":"reference-import-workflow"})
-              with urllib.request.urlopen(req, timeout=180) as response:
-                  data = response.read()
+              try:
+                  with urllib.request.urlopen(req, timeout=180) as response:
+                      data = response.read()
+              except urllib.error.HTTPError as error:
+                  if error.code == 404:
+                      print(f"SKIP {name}: source archive returned HTTP 404 (empty, unavailable, or branch changed)")
+                      continue
+                  raise
               total += len(data)
               if total > total_limit:
                   raise SystemExit("Import stopped before exceeding the 900 MiB safety budget. Re-run individual projects in smaller batches.")
               target.mkdir(parents=True, exist_ok=True)
               with zipfile.ZipFile(io.BytesIO(data)) as archive:
-                  prefix = f"{name}-{branch}/"
-                  for member in archive.infolist():
+                  members = archive.infolist()
+                  roots = {pathlib.PurePosixPath(m.filename).parts[0]
+                           for m in members if pathlib.PurePosixPath(m.filename).parts}
+                  if len(roots) != 1:
+                      raise SystemExit(f"Unexpected archive layout for {name}: {sorted(roots)}")
+                  archive_root = next(iter(roots))
+                  extracted = 0
+                  for member in members:
                       if member.is_dir():
                           continue
                       parts = pathlib.PurePosixPath(member.filename).parts
-                      if len(parts) < 2 or parts[0] != f"{name}-{branch}":
+                      if len(parts) < 2 or parts[0] != archive_root:
                           continue
                       relative = pathlib.PurePosixPath(*parts[1:])
                       if any(part in ("..", "") for part in relative.parts):
@@ -72,7 +84,10 @@ jobs:
                       out.parent.mkdir(parents=True, exist_ok=True)
                       with archive.open(member) as src, out.open("wb") as dst:
                           dst.write(src.read())
-              print(f"IMPORTED {name}")
+                      extracted += 1
+              if extracted == 0:
+                  raise SystemExit(f"No files extracted from {name}; refusing to mark it imported")
+              print(f"IMPORTED {name}: {extracted} files")
 
           with open(base / "IMPORT-STATUS.md", "a", encoding="utf-8") as f:
               f.write("\\n\\nImport run completed for: " + selected + "\\n")
