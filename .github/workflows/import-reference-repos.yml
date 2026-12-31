@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout destination
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 1
 
@@ -32,7 +32,7 @@ jobs:
           import json, os, pathlib, subprocess, urllib.request, zipfile, io
 
           repos = [{"name":"noolam-saree-showcase","branch":"main","size":10342},{"name":"restaurant-premium","branch":"main","size":12083},{"name":"cineverse-showcase","branch":"main","size":5588},{"name":"vikram-nila-wedding-showcase","branch":"main","size":22702},{"name":"kilnhouse-tin-can-playbook","branch":"main","size":25537},{"name":"3d-table-booking","branch":"main","size":34441},{"name":"ktm-bikeville-showcase","branch":"main","size":9892},{"name":"alagappan567","branch":"main","size":2757},{"name":"perfume-ecorce-showcase","branch":"main","size":21879},{"name":"bus-3d-ticket-booking-website-showcase","branch":"main","size":27604},{"name":"bayline-showcase","branch":"main","size":4579},{"name":"cafe-3d-scroll","branch":"main","size":85473},{"name":"lipstick-3d-site-notes","branch":"main","size":15664},{"name":"lays-crunch-experience","branch":"main","size":8477},{"name":"travel-agency","branch":"main","size":22679},{"name":"vinara-website-build-story","branch":"main","size":10524},{"name":"shoe-showcase","branch":"main","size":2920},{"name":"matchday-arena-showcase","branch":"main","size":10603},{"name":"uniq-burger-3d-website-showcase","branch":"main","size":6716},{"name":"premier-resort-3d-website-showcase","branch":"main","size":12393},{"name":"aarav-meera-wedding-showcase","branch":"main","size":4209},{"name":"miravane-real-estate-3d-website-showcase","branch":"main","size":9552},{"name":"surge","branch":"main","size":93884},{"name":"Game-of-Thrones","branch":"master","size":33362},{"name":"Drift-ecommerce","branch":"main","size":109978},{"name":"moana","branch":"master","size":3552},{"name":"aruvi-saree","branch":"main","size":5652},{"name":"icecream-shop","branch":"main","size":0},{"name":"dinosaur","branch":"master","size":14537},{"name":"car","branch":"main","size":32231},{"name":"godzilla","branch":"master","size":10750},{"name":"spiderman","branch":"master","size":58298},{"name":"aerionGt-master","branch":"main","size":15197},{"name":"fanta","branch":"main","size":128528},{"name":"avatar","branch":"main","size":430411},{"name":"THAR","branch":"main","size":48226},{"name":"perfume","branch":"main","size":29760},{"name":"meridian-dev","branch":"master","size":33098},{"name":"tideline-train-booking-3d-website-showcase","branch":"main","size":5759},{"name":"dada-bhai-biriyani-3d-website-showcase","branch":"main","size":7725},{"name":"sky-gardens-real-estate-3d-website-showcase","branch":"main","size":7684},{"name":"jema-delicacy-fried-chicken-3d-website-showcase","branch":"main","size":2203}]
-          selected = os.environ.get("SELECTED", "all").strip()
+          selected = os.environ.get("SELECTED", "").strip() or "all"
           if selected != "all":
               repos = [r for r in repos if r["name"] == selected]
               if not repos:
